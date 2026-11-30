@@ -17,18 +17,19 @@ export function ProjectLinks({ project, locale }: { project: Project; locale: Lo
   ].filter((link): link is { href: string; label: string } => Boolean(link));
 
   if (links.length === 0) {
-    return <span className="font-mono text-xs text-muted">{t.private}</span>;
+    // herda a cor de quem está em volta: tinta sobre o amarelo, texto normal no card
+    return <span className="font-mono text-xs font-semibold opacity-70">{t.private}</span>;
   }
 
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <ul className="flex flex-wrap gap-2">
       {links.map((link) => (
         <li key={link.href}>
           <a
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className="relative z-10 inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline"
+            className="comic-btn relative z-10 inline-flex items-center gap-1 bg-surface px-3 py-1 text-xs font-bold uppercase tracking-wide"
           >
             {link.label}
             <ArrowUpRightIcon />
@@ -39,17 +40,14 @@ export function ProjectLinks({ project, locale }: { project: Project; locale: Lo
   );
 }
 
-/** Painel no lugar da imagem para projeto sem captura de tela. */
+/** Quadro no lugar da imagem para projeto sem captura de tela. */
 function Placeholder({ project }: { project: Project }) {
   return (
-    <div
-      aria-hidden="true"
-      className="flex size-full flex-col justify-center gap-1.5 bg-surface-2 bg-[radial-gradient(var(--line)_1px,transparent_1px)] bg-size-[18px_18px] px-8 font-mono text-sm"
-    >
-      <span className="text-muted">$ stack --{project.slug}</span>
+    <div aria-hidden="true" className="halftone flex size-full flex-col justify-center gap-1.5 bg-blue px-8 font-mono text-sm font-semibold text-[#fffaf0]">
+      <span className="opacity-80">$ stack --{project.slug}</span>
       {project.stack.slice(0, 4).map((item) => (
-        <span key={item} className="text-accent">
-          <span className="text-muted">› </span>
+        <span key={item}>
+          <span className="opacity-70">› </span>
           {item}
         </span>
       ))}
@@ -57,28 +55,33 @@ function Placeholder({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
+export function ProjectCard({ project, locale, number }: { project: Project; locale: Locale; number?: number }) {
   const href = project.details ? projectPath(locale, project.slug) : undefined;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-accent/60">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
+    <article className="panel group relative flex flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-1 hover:shadow-[9px_9px_0_var(--shadow)]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b-[3px] border-line">
         {project.image ? (
           <Image
             src={project.image.src}
             alt={project.image.alt[locale]}
             fill
-            sizes="(min-width: 768px) 420px, 100vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            sizes="(min-width: 768px) 560px, 100vw"
+            className="object-cover object-top"
           />
         ) : (
           <Placeholder project={project} />
         )}
+        {number ? (
+          <span className="comic-title absolute left-3 top-3 grid size-12 place-items-center rounded-full border-[3px] border-line bg-red text-2xl text-[#fffaf0] shadow-[3px_3px_0_var(--shadow)]">
+            #{number}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-accent">{project.kind[locale]}</p>
-        <h3 className="text-lg font-semibold tracking-tight">
+        <p className="caption self-start text-sm">{project.kind[locale]}</p>
+        <h3 className="comic-title text-3xl">
           {href ? (
             <Link href={href} className="after:absolute after:inset-0 after:content-['']">
               {project.name}
@@ -87,19 +90,24 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
             project.name
           )}
         </h3>
-        <p className="text-muted">{project.tagline[locale]}</p>
+        <p className="text-[0.98rem] leading-relaxed">{project.tagline[locale]}</p>
 
         {project.highlights ? (
-          <ul className="flex flex-wrap gap-1.5">
-            {project.highlights[locale].map((item) => (
-              <li key={item} className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-fg">
+          <ul className="flex flex-wrap gap-2">
+            {project.highlights[locale].map((item, index) => (
+              <li
+                key={item}
+                className={`rounded-md border-2 border-line px-2.5 py-0.5 text-xs font-bold text-[#141414] ${
+                  ["bg-yellow", "bg-[#bfe3ff]", "bg-[#ffc7bd]"][index % 3]
+                }`}
+              >
                 {item}
               </li>
             ))}
           </ul>
         ) : null}
 
-        <div className="mt-auto flex flex-col gap-3 pt-2">
+        <div className="mt-auto flex flex-col gap-4 pt-2">
           <TagList items={project.stack} />
           <ProjectLinks project={project} locale={locale} />
         </div>
@@ -111,16 +119,16 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
 /** Linha compacta para a lista de projetos menores. */
 export function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
   return (
-    <li className="grid gap-2 border-t border-line py-5 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-6">
+    <li className="panel-sm grid gap-3 p-5 sm:grid-cols-[1fr_auto] sm:gap-6">
       <div className="min-w-0">
-        <p className="flex flex-wrap items-baseline gap-x-3">
-          <span className="font-medium">{project.name}</span>
-          <span className="font-mono text-xs text-muted">{project.kind[locale]}</span>
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="comic-title text-2xl">{project.name}</span>
+          <span className="font-mono text-xs font-semibold text-muted">{project.kind[locale]}</span>
         </p>
-        <p className="mt-1 text-muted">{project.tagline[locale]}</p>
+        <p className="mt-1">{project.tagline[locale]}</p>
         <p className="mt-2 font-mono text-xs text-muted">{project.stack.join(" / ")}</p>
       </div>
-      <div className="sm:pt-0.5">
+      <div className="sm:pt-1">
         <ProjectLinks project={project} locale={locale} />
       </div>
     </li>

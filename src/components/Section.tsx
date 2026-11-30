@@ -1,30 +1,31 @@
-/** Seção com o título à esquerda (em tela larga) e o conteúdo à direita. */
+/** Seção como capítulo de gibi: caixa de legenda com o número e título em letreiro. */
 export function Section({
   id,
+  kicker,
   title,
   lead,
+  aside,
   children,
 }: {
   id?: string;
+  kicker?: string;
   title: string;
   lead?: string;
+  aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="border-t border-line">
-      <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 md:grid-cols-[11rem_1fr] md:gap-12 md:py-20">
-        <div>
-          <h2
-            id={id ? `${id}-title` : undefined}
-            className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-accent md:sticky md:top-24"
-          >
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="px-5 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="relative mb-8 flex flex-wrap items-end gap-x-5 gap-y-3">
+          {kicker ? <span className="caption -rotate-2 text-lg">{kicker}</span> : null}
+          <h2 id={id ? `${id}-title` : undefined} className="comic-title text-5xl md:text-6xl">
             {title}
           </h2>
+          {aside}
         </div>
-        <div className="min-w-0">
-          {lead ? <p className="mb-8 max-w-2xl text-lg text-muted">{lead}</p> : null}
-          {children}
-        </div>
+        {lead ? <p className="mb-10 max-w-2xl text-lg text-muted">{lead}</p> : null}
+        {children}
       </div>
     </section>
   );
@@ -32,7 +33,7 @@ export function Section({
 
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-md border border-line bg-surface-2/60 px-2 py-0.5 font-mono text-xs text-muted">
+    <span className="rounded-md border-2 border-line bg-surface px-2 py-0.5 font-mono text-xs font-semibold">
       {children}
     </span>
   );

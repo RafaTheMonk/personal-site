@@ -19,7 +19,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
   ];
 
   return (
-    <div lang={htmlLang[locale]} className="flex min-h-dvh flex-col">
+    <div lang={htmlLang[locale]} className="halftone flex min-h-dvh flex-col">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
@@ -27,23 +27,23 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
         {t.skip}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-5">
-          <Link href={home} className="font-mono text-sm font-semibold tracking-tight">
-            rafael<span className="text-accent">.brito</span>
+      <header className="sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+          <Link href={home} className="comic-title text-2xl">
+            Rafael <span className="text-red">Brito</span>
           </Link>
           <nav aria-label={locale === "pt" ? "Principal" : "Main"} className="ml-auto hidden md:block">
-            <ul className="flex items-center gap-6 text-sm text-muted">
+            <ul className="flex items-center gap-6 text-sm font-semibold uppercase tracking-wide">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="transition-colors hover:text-fg">
+                  <a href={item.href} className="decoration-red decoration-[3px] underline-offset-[6px] hover:underline">
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="ml-auto flex items-center gap-2.5 md:ml-0">
             <LocaleSwitch label={t.switchTo} short={t.switchToShort} />
             <ThemeToggle label={t.theme} />
           </div>
@@ -54,16 +54,19 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
         {children}
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {site.name}. {t.footer.made}
-          </p>
-          <div className="flex items-center gap-4">
-            <a href={site.links.github} className="inline-flex items-center gap-1.5 hover:text-fg">
+      <footer className="border-t-[3px] border-line bg-bg">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="comic-title text-xl text-red">{t.comic.toBeContinued}</p>
+            <p className="mt-1 text-sm text-muted">
+              © {new Date().getFullYear()} {site.name}. {t.footer.made}
+            </p>
+          </div>
+          <div className="flex items-center gap-4 text-sm font-semibold">
+            <a href={site.links.github} className="inline-flex items-center gap-1.5 hover:text-red">
               <GitHubIcon /> GitHub
             </a>
-            <a href={site.links.linkedin} className="inline-flex items-center gap-1.5 hover:text-fg">
+            <a href={site.links.linkedin} className="inline-flex items-center gap-1.5 hover:text-red">
               <LinkedInIcon /> LinkedIn
             </a>
           </div>

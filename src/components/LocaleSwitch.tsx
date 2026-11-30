@@ -13,7 +13,7 @@ export function LocaleSwitch({ label, short }: { label: string; short: string })
       href={switchLocalePath(pathname)}
       aria-label={label}
       title={label}
-      className="grid h-9 min-w-9 place-items-center rounded-full border border-line px-2.5 font-mono text-xs font-medium text-muted transition-colors hover:border-accent hover:text-fg"
+      className="comic-btn grid h-9 min-w-9 place-items-center bg-yellow px-2.5 font-mono text-xs font-bold text-on-color"
     >
       {short}
     </Link>

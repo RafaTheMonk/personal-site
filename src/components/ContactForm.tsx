@@ -8,7 +8,7 @@ import { type ContactErrors, CONTACT_LIMITS, parseContact } from "@/lib/contact"
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[0.95rem] outline-none transition-colors placeholder:text-muted/70 focus:border-accent aria-[invalid=true]:border-red-500/70";
+  "w-full rounded-lg border-[2.5px] border-line bg-surface px-3.5 py-2.5 text-[0.95rem] outline-none transition-shadow focus:shadow-[4px_4px_0_var(--blue)] aria-[invalid=true]:border-red";
 
 export function ContactForm({ t }: { t: Ui["contact"] }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -50,7 +50,7 @@ export function ContactForm({ t }: { t: Ui["contact"] }) {
       <div className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (
           <label key={field.name} className="block space-y-1.5">
-            <span className="text-sm font-medium">{field.label}</span>
+            <span className="text-sm font-bold uppercase tracking-wide">{field.label}</span>
             <input
               name={field.name}
               type={field.type}
@@ -59,13 +59,13 @@ export function ContactForm({ t }: { t: Ui["contact"] }) {
               aria-invalid={errors[field.name] ? true : undefined}
               className={inputClass}
             />
-            {errors[field.name] ? <span className="text-sm text-red-600 dark:text-red-400">{t.errors[field.name]}</span> : null}
+            {errors[field.name] ? <span className="text-sm font-semibold text-red">{t.errors[field.name]}</span> : null}
           </label>
         ))}
       </div>
 
       <label className="block space-y-1.5">
-        <span className="text-sm font-medium">{t.message}</span>
+        <span className="text-sm font-bold uppercase tracking-wide">{t.message}</span>
         <textarea
           name="message"
           rows={5}
@@ -73,7 +73,7 @@ export function ContactForm({ t }: { t: Ui["contact"] }) {
           aria-invalid={errors.message ? true : undefined}
           className={`${inputClass} resize-y`}
         />
-        {errors.message ? <span className="text-sm text-red-600 dark:text-red-400">{t.errors.message}</span> : null}
+        {errors.message ? <span className="text-sm font-semibold text-red">{t.errors.message}</span> : null}
       </label>
 
       {/* Honeypot: invisível para pessoas, robô costuma preencher. */}
@@ -88,13 +88,13 @@ export function ContactForm({ t }: { t: Ui["contact"] }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85 disabled:opacity-60"
+          className="comic-btn bg-red px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#fffaf0] disabled:opacity-60"
         >
           {status === "sending" ? t.sending : t.send}
         </button>
         <p role="status" aria-live="polite" className="text-sm">
-          {status === "sent" ? <span className="text-live">{t.success}</span> : null}
-          {status === "failed" ? <span className="text-red-600 dark:text-red-400">{t.failure}</span> : null}
+          {status === "sent" ? <span className="font-semibold text-live">{t.success}</span> : null}
+          {status === "failed" ? <span className="font-semibold text-red">{t.failure}</span> : null}
         </p>
       </div>
     </form>

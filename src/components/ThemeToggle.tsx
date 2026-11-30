@@ -20,7 +20,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-fg"
+      className="comic-btn grid size-9 place-items-center bg-surface text-fg"
     >
       {/* Os dois ícones ficam no HTML e o CSS mostra o certo, sem esperar o JavaScript. */}
       <SunIcon className="hidden size-4 dark:block" />

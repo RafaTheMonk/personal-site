@@ -7,16 +7,18 @@ import { projects } from "@/content/projects";
 import { getUi } from "@/content/ui";
 import { formatMonth, formatPeriod } from "@/lib/dates";
 import { type Locale, projectsPath } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
+import { Burst } from "./Comic";
 import { ContactForm } from "./ContactForm";
 import { Hero } from "./Hero";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import { ProjectCard, ProjectRow } from "./ProjectCard";
 import { Section, TagList } from "./Section";
-import { site } from "@/lib/site";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getUi(locale);
+  const chapter = (n: number) => `${t.comic.chapter} ${n}`;
   const featured = projects.filter((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
 
@@ -24,56 +26,59 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <Hero locale={locale} />
 
-      <Section id="about" title={t.about}>
-        <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
+      <Section id="about" kicker={chapter(1)} title={t.about}>
+        <div className="panel max-w-3xl space-y-5 p-6 text-lg leading-relaxed md:p-8">
           {profile.about[locale].map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       </Section>
 
-      <Section id="projects" title={t.projects.title} lead={t.projects.lead}>
-        <div className="grid gap-5 md:grid-cols-2">
-          {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} locale={locale} />
+      <Section id="projects" kicker={chapter(2)} title={t.projects.title} lead={t.projects.lead}>
+        <div className="grid gap-8 md:grid-cols-2">
+          {featured.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} locale={locale} number={index + 1} />
           ))}
         </div>
 
-        <h3 className="mb-6 mt-14 font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.projects.more}</h3>
-        <ul>
+        <h3 className="comic-title mb-5 mt-16 text-3xl">{t.projects.more}</h3>
+        <ul className="grid gap-4">
           {others.map((project) => (
             <ProjectRow key={project.slug} project={project} locale={locale} />
           ))}
         </ul>
         <p className="mt-8">
-          <Link href={projectsPath(locale)} className="text-accent underline-offset-4 hover:underline">
+          <Link
+            href={projectsPath(locale)}
+            className="comic-btn inline-block bg-yellow px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-on-color"
+          >
             {t.projects.all}
           </Link>
         </p>
       </Section>
 
-      <Section id="experience" title={t.experience.title} lead={t.experience.lead}>
-        <ol className="space-y-10">
+      <Section id="experience" kicker={chapter(3)} title={t.experience.title} lead={t.experience.lead}>
+        <ol className="grid gap-6">
           {experience.map((job) => (
-            <li key={`${job.org.pt}-${job.start}`} className="grid gap-2 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-              <p className="flex items-center gap-2 self-start font-mono text-xs text-muted sm:pt-1">
-                {!job.end ? <span className="size-1.5 rounded-full bg-live" aria-hidden="true" /> : null}
-                {formatPeriod(job.start, job.end, locale)}
-              </p>
+            <li key={`${job.org.pt}-${job.start}`} className="panel-sm grid gap-3 p-5 md:grid-cols-[11rem_1fr] md:gap-8 md:p-6">
+              <div className="self-start">
+                <p className={`caption text-sm ${job.end ? "bg-surface-2!" : ""}`}>
+                  {formatPeriod(job.start, job.end, locale)}
+                </p>
+              </div>
               <div>
-                <h3 className="font-semibold">
-                  {job.role[locale]} <span className="font-normal text-muted">· {job.org[locale]}</span>
-                </h3>
+                <h3 className="text-xl font-bold">{job.role[locale]}</h3>
+                <p className="font-semibold text-red">{job.org[locale]}</p>
                 <p className="text-sm text-muted">{job.place[locale]}</p>
-                <ul className="mt-3 space-y-1.5 text-[0.95rem] leading-relaxed">
+                <ul className="mt-3 space-y-1.5 leading-relaxed">
                   {job.points[locale].map((point) => (
-                    <li key={point} className="relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1 before:rounded-full before:bg-muted/60">
+                    <li key={point} className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:size-2 before:rotate-45 before:bg-blue">
                       {point}
                     </li>
                   ))}
                 </ul>
                 {job.stack ? (
-                  <div className="mt-3">
+                  <div className="mt-4">
                     <TagList items={job.stack} />
                   </div>
                 ) : null}
@@ -83,86 +88,95 @@ export function HomePage({ locale }: { locale: Locale }) {
         </ol>
       </Section>
 
-      <Section id="awards" title={t.awards.title}>
-        <ul className="divide-y divide-line">
-          {awards.map((award) => (
-            <li key={award.title.pt} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-              <p className="font-mono text-xs text-muted sm:pt-1">{formatMonth(award.date, locale)}</p>
-              <div>
-                <p className="font-medium">{award.title[locale]}</p>
-                <p className="text-sm text-muted">
-                  {award.by} · {award.note[locale]}
-                </p>
-              </div>
+      <Section
+        id="awards"
+        kicker={chapter(4)}
+        title={t.awards.title}
+        aside={<Burst className="size-20 text-base md:size-24 md:text-lg" tone="yellow">{t.comic.awardsBurst}</Burst>}
+      >
+        <ul className="grid gap-5 md:grid-cols-3">
+          {awards.map((award, index) => (
+            <li key={award.title.pt} className={`panel-sm p-5 ${index % 2 ? "md:rotate-1" : "md:-rotate-1"}`}>
+              <p className="caption text-sm">{formatMonth(award.date, locale)}</p>
+              <p className="comic-title mt-3 text-2xl">{award.title[locale]}</p>
+              <p className="mt-2 text-sm font-semibold">{award.by}</p>
+              <p className="text-sm text-muted">{award.note[locale]}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="writing" title={t.writing.title} lead={t.writing.lead}>
-        {t.writing.note ? <p className="-mt-5 mb-6 text-sm text-muted">{t.writing.note}</p> : null}
-        <ul className="divide-y divide-line">
+      <Section id="writing" kicker={chapter(5)} title={t.writing.title} lead={t.writing.lead}>
+        {t.writing.note ? <p className="-mt-6 mb-8 text-sm font-semibold text-muted">{t.writing.note}</p> : null}
+        <ul className="panel divide-y-[2.5px] divide-line overflow-hidden">
           {writing.map((article) => (
             <li key={article.url}>
               <a
                 href={article.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr_auto] sm:items-baseline sm:gap-6"
+                className="group grid gap-1 px-5 py-4 transition-colors hover:bg-yellow hover:text-on-color sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:gap-6"
               >
-                <span className="font-mono text-xs text-muted">{article.topic[locale]}</span>
-                <span className="font-medium transition-colors group-hover:text-accent">{article.title}</span>
-                <ArrowUpRightIcon className="hidden size-4 text-muted group-hover:text-accent sm:block" />
+                <span className="font-mono text-xs font-bold uppercase text-red group-hover:text-on-color">
+                  {article.topic[locale]}
+                </span>
+                <span className="font-semibold">{article.title}</span>
+                <ArrowUpRightIcon className="hidden size-4 sm:block" />
               </a>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="education" title={t.education.title}>
-        <div className="grid gap-10 sm:grid-cols-2">
-          <ul className="space-y-5">
+      <Section id="education" kicker={chapter(6)} title={t.education.title}>
+        <div className="grid gap-6 md:grid-cols-2">
+          <ul className="panel-sm space-y-5 p-6">
             {education.map((item) => (
               <li key={item.school}>
-                <p className="font-medium">{item.course[locale]}</p>
-                <p className="text-sm text-muted">{item.school}</p>
-                <p className="mt-1 font-mono text-xs text-muted">{formatPeriod(item.start, item.end, locale)}</p>
+                <p className="text-lg font-bold">{item.course[locale]}</p>
+                <p className="text-sm">{item.school}</p>
+                <p className="mt-1 font-mono text-xs font-semibold text-muted">{formatPeriod(item.start, item.end, locale)}</p>
               </li>
             ))}
           </ul>
-          <div className="space-y-6">
+          <div className="panel-sm space-y-6 p-6">
             <div>
-              <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.education.certificates}</h3>
+              <h3 className="comic-title mb-2 text-xl">{t.education.certificates}</h3>
               <TagList items={certificates} />
             </div>
             <div>
-              <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.education.communities}</h3>
+              <h3 className="comic-title mb-2 text-xl">{t.education.communities}</h3>
               <ul className="space-y-1.5 text-sm">
                 {communities.map((item) => (
                   <li key={item.name}>
-                    <span className="font-medium">{item.name}</span>{" "}
-                    <span className="text-muted">· {item.role[locale]}</span>
+                    <span className="font-bold">{item.name}</span> <span className="text-muted">· {item.role[locale]}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.education.languages}</h3>
+              <h3 className="comic-title mb-2 text-xl">{t.education.languages}</h3>
               <p className="text-sm">{languages[locale].join(" · ")}</p>
             </div>
           </div>
         </div>
       </Section>
 
-      <Section id="contact" title={t.contact.title} lead={t.contact.lead}>
-        <div className="grid gap-10 md:grid-cols-[1fr_14rem]">
-          <ContactForm t={t.contact} />
-          <div className="space-y-3 text-sm">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.contact.elsewhere}</p>
-            <a href={site.links.linkedin} className="flex items-center gap-2 hover:text-accent">
+      <Section id="contact" kicker={chapter(7)} title={t.contact.title}>
+        <div className="grid gap-8 md:grid-cols-[1fr_16rem]">
+          <div className="panel p-6 md:p-8">
+            <p className="balloon mb-10 inline-block px-5 py-3 text-lg font-semibold">
+              <span className="comic-title mr-2 text-2xl text-red">{t.comic.contactBalloon}</span>
+              {t.contact.lead}
+            </p>
+            <ContactForm t={t.contact} />
+          </div>
+          <div className="panel-sm h-fit space-y-3 p-5 text-sm font-semibold">
+            <p className="caption text-sm">{t.contact.elsewhere}</p>
+            <a href={site.links.linkedin} className="flex items-center gap-2 hover:text-red">
               <LinkedInIcon /> LinkedIn
             </a>
-            <a href={site.links.github} className="flex items-center gap-2 hover:text-accent">
+            <a href={site.links.github} className="flex items-center gap-2 hover:text-red">
               <GitHubIcon /> GitHub
             </a>
           </div>

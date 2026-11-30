@@ -14,32 +14,37 @@ export function ProjectsIndex({ locale }: { locale: Locale }) {
   const t = getUi(locale).projects;
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-16 md:py-20">
-      <h1 className="text-4xl font-semibold tracking-tight">{t.title}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">{t.lead}</p>
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} locale={locale} />
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+      <h1 className="comic-title text-6xl md:text-7xl">{t.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-muted">{t.lead}</p>
+      <div className="mt-12 grid gap-8 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} locale={locale} number={index + 1} />
         ))}
       </div>
     </div>
   );
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+/** Cada parte da página do projeto é um quadro com legenda. */
+function Block({ title, children, tone = "yellow" }: { title: string; children: React.ReactNode; tone?: "yellow" | "blue" }) {
   return (
-    <section className="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-12">
-      <h2 className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-accent">{title}</h2>
-      <div className="min-w-0">{children}</div>
+    <section className="panel relative p-6 pt-9 md:p-8 md:pt-10">
+      <h2
+        className={`caption absolute -top-4 left-5 -rotate-2 text-lg ${tone === "blue" ? "bg-blue! text-[#fffaf0]!" : ""}`}
+      >
+        {title}
+      </h2>
+      {children}
     </section>
   );
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2.5 text-[1.02rem] leading-relaxed">
+    <ul className="space-y-3 text-[1.02rem] leading-relaxed">
       {items.map((item) => (
-        <li key={item} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
+        <li key={item} className="relative pl-6 before:absolute before:left-0 before:top-[0.5em] before:size-2.5 before:rotate-45 before:border-2 before:border-line before:bg-red">
           {item}
         </li>
       ))}
@@ -52,42 +57,45 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
   const details = project.details;
 
   return (
-    <article className="mx-auto max-w-5xl px-5 py-12 md:py-16">
-      <Link href={projectsPath(locale)} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
+    <article className="mx-auto max-w-6xl px-5 py-10 md:py-14">
+      <Link href={projectsPath(locale)} className="comic-btn inline-flex items-center gap-2 bg-surface px-4 py-2 text-sm font-bold">
         <ArrowLeftIcon /> {t.back}
       </Link>
 
-      <header className="mt-8 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-          {project.kind[locale]} · {project.year}
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{project.name}</h1>
-        <p className="mt-4 text-xl leading-relaxed text-muted">{project.tagline[locale]}</p>
-        <div className="mt-6">
-          <ProjectLinks project={project} locale={locale} />
+      <header className="panel mt-8 overflow-hidden">
+        <div className="halftone bg-yellow px-6 py-8 text-[#141414] md:px-10 md:py-10">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider">
+            {project.kind[locale]} · {project.year}
+          </p>
+          <h1 className="comic-title mt-3 text-6xl [text-shadow:3px_3px_0_#fffaf0,6px_6px_0_#141414] md:text-8xl">
+            {project.name}
+          </h1>
+          <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed">{project.tagline[locale]}</p>
+          <div className="mt-6">
+            <ProjectLinks project={project} locale={locale} />
+          </div>
         </div>
+        {project.image ? (
+          <div className="relative aspect-[16/9] border-t-[3px] border-line">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt[locale]}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1100px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        ) : null}
       </header>
 
-      {project.image ? (
-        <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border border-line">
-          <Image
-            src={project.image.src}
-            alt={project.image.alt[locale]}
-            fill
-            priority
-            sizes="(min-width: 1024px) 1000px, 100vw"
-            className="object-cover object-top"
-          />
-        </div>
-      ) : null}
-
-      <div className="mt-12">
+      <div className="mt-14 grid gap-12">
         {details ? (
           <>
             <Block title={t.problem}>
-              <p className="max-w-2xl text-[1.05rem] leading-relaxed">{details.problem[locale]}</p>
+              <p className="max-w-3xl text-[1.05rem] leading-relaxed">{details.problem[locale]}</p>
             </Block>
-            <Block title={t.built}>
+            <Block title={t.built} tone="blue">
               <Bullets items={details.built[locale]} />
             </Block>
             {details.results ? (
@@ -97,7 +105,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
             ) : null}
           </>
         ) : null}
-        <Block title={t.stack}>
+        <Block title={t.stack} tone="blue">
           <TagList items={project.stack} />
         </Block>
       </div>
