@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { projects } from "@/content/projects";
 import { getUi } from "@/content/ui";
-import { type Locale, projectsPath } from "@/lib/i18n";
+import { homePath, type Locale } from "@/lib/i18n";
 
 import { ArrowLeftIcon } from "./icons";
 import { ProjectCard, ProjectLinks } from "./ProjectCard";
@@ -58,7 +58,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
 
   return (
     <article className="mx-auto max-w-6xl px-5 py-10 md:py-14">
-      <Link href={projectsPath(locale)} className="comic-btn inline-flex items-center gap-2 bg-surface px-4 py-2 text-sm font-bold">
+      {/* volta para a página de projetos do livro da home */}
+      <Link href={`${homePath(locale)}#projects`} className="comic-btn inline-flex items-center gap-2 bg-surface px-4 py-2 text-sm font-bold">
         <ArrowLeftIcon /> {t.back}
       </Link>
 
