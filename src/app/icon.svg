@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0d0f13"/>
-  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#8cc8d8">rb</text>
-  <rect x="44" y="18" width="4" height="26" rx="2" fill="#8fc79c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <polygon points="100,6 118,53 167,23 147,75 195,87 150,113 180,160 127,147 117,195 93,153 57,187 60,137 8,140 43,103 5,70 55,63 33,17 78,43" fill="#ffd23f" stroke="#141414" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="58" fill="#e5402b" stroke="#141414" stroke-width="8"/>
+  <text x="100" y="131" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="92" fill="#fffaf0" stroke="#141414" stroke-width="7" paint-order="stroke">B</text>
 </svg>

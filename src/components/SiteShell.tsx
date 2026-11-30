@@ -4,6 +4,7 @@ import { getUi } from "@/content/ui";
 import { homePath, htmlLang, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
+import { BritosEmblem } from "./BritosLogo";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { ThemeToggle } from "./ThemeToggle";
@@ -38,8 +39,11 @@ export function SiteShell({
 
       <header className="sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-          <Link href={home} className="comic-title text-2xl">
-            Rafael <span className="text-red">Brito</span>
+          <Link href={home} className="flex items-center gap-2">
+            <BritosEmblem className="size-10 shrink-0 transition-transform hover:-rotate-12" />
+            <span className="comic-title text-2xl">
+              Rafael <span className="text-red">Brito</span>
+            </span>
           </Link>
           <nav aria-label={locale === "pt" ? "Principal" : "Main"} className="ml-auto hidden md:block">
             <ul className="flex items-center gap-6 text-sm font-semibold uppercase tracking-wide">
