@@ -2,30 +2,45 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Cores do tema. O tema escuro troca só estas variáveis. */
+/*
+ * Estilo HQ autoral: papel, tinta, contorno grosso, sombra dura e retícula.
+ * O tema escuro é a "edição noir": troca só estas variáveis.
+ */
 :root {
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-2: #ecebe4;
-  --line: #dedcd2;
-  --fg: #16181d;
-  --muted: #59606c;
-  --accent: #1b6680;
-  --accent-soft: #d6e8ee;
-  --live: #2c7a4b;
+  --bg: #f8efd9; /* papel */
+  --surface: #fffaf0; /* miolo do quadro */
+  --surface-2: #f1e6c9;
+  --fg: #141414; /* tinta */
+  --muted: #4a463e;
+  --line: #141414; /* contorno dos quadros */
+  --shadow: #141414; /* sombra dura */
+  --dot: rgb(20 20 20 / 0.13); /* retícula */
+  --yellow: #ffd23f;
+  --red: #e5402b;
+  --blue: #2d68e0;
+  --accent: #2d68e0;
+  --accent-soft: #ffd23f;
+  --live: #1d9a55;
+  --on-color: #141414;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0d0f13;
-  --surface: #14171d;
-  --surface-2: #1a1e25;
-  --line: #262b34;
-  --fg: #e7e9ed;
-  --muted: #98a1ae;
-  --accent: #8cc8d8;
-  --accent-soft: #16313b;
-  --live: #8fc79c;
+  --bg: #121318;
+  --surface: #1b1d24;
+  --surface-2: #23262f;
+  --fg: #f4ecd8;
+  --muted: #b8b1a1;
+  --line: #f4ecd8;
+  --shadow: #000000;
+  --dot: rgb(244 236 216 / 0.07);
+  --yellow: #ffcf33;
+  --red: #ff5a43;
+  --blue: #6b97ff;
+  --accent: #ffcf33;
+  --accent-soft: #ffcf33;
+  --live: #4bd38a;
+  --on-color: #141414;
   color-scheme: dark;
 }
 
@@ -39,15 +54,108 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-live: var(--live);
+  --color-yellow: var(--yellow);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
+  --color-on-color: var(--on-color);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-comic: var(--font-bangers), "Impact", "Arial Black", sans-serif;
+}
+
+/* Quadro de HQ: contorno grosso e sombra dura deslocada. */
+@utility panel {
+  background-color: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+@utility panel-sm {
+  background-color: var(--surface);
+  border: 2.5px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+/* Retícula de pontinhos, como na impressão de gibi. */
+@utility halftone {
+  background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px);
+  background-size: 11px 11px;
+}
+
+/* Caixa de legenda amarela do narrador. */
+@utility caption {
+  display: inline-block;
+  background-color: var(--yellow);
+  color: var(--on-color);
+  border: 2.5px solid var(--line);
+  box-shadow: 3px 3px 0 var(--shadow);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-comic);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Título no estilo de letreiro de capa. */
+@utility comic-title {
+  font-family: var(--font-comic);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+/* Botão de gibi: afunda quando aperta. */
+@utility comic-btn {
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--shadow);
+  }
+}
+
+/* Balão de fala com rabinho embaixo, à esquerda. */
+@utility balloon {
+  position: relative;
+  background-color: var(--surface);
+  color: var(--fg);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 5px 5px 0 var(--shadow);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 2.5rem;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+  &::before {
+    bottom: -22px;
+    border-width: 22px 0 0 22px;
+    border-color: var(--line) transparent transparent transparent;
+  }
+  &::after {
+    bottom: -15px;
+    left: calc(2.5rem + 3.5px);
+    border-width: 15px 0 0 15px;
+    border-color: var(--surface) transparent transparent transparent;
+  }
 }
 
 html {
   background: var(--bg);
   color: var(--fg);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -58,11 +166,12 @@ body {
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: var(--yellow);
+  color: var(--on-color);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
   border-radius: 6px;
 }
