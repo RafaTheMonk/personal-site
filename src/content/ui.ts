@@ -49,6 +49,16 @@ const ui = {
       elsewhere: "Também estou em",
     },
     footer: { made: "Feito com Next.js e publicado na Vercel.", code: "Código do site" },
+    book: {
+      cover: "Capa",
+      prev: "Página anterior",
+      next: "Próxima página",
+      page: "Página",
+      of: "de",
+      soundOn: "Som da página ligado. Clique para desligar",
+      soundOff: "Som da página desligado. Clique para ligar",
+      hint: "Use as setas do teclado ou deslize para virar a página",
+    },
     comic: {
       issue: "Edição nº 1",
       edition: "Portfólio em quadrinhos",
@@ -113,6 +123,16 @@ const ui = {
       elsewhere: "Also on",
     },
     footer: { made: "Built with Next.js and deployed on Vercel.", code: "Site source" },
+    book: {
+      cover: "Cover",
+      prev: "Previous page",
+      next: "Next page",
+      page: "Page",
+      of: "of",
+      soundOn: "Page sound on. Click to mute",
+      soundOff: "Page sound off. Click to turn on",
+      hint: "Use the arrow keys or swipe to turn the page",
+    },
     comic: {
       issue: "Issue #1",
       edition: "A portfolio in comics",

@@ -187,3 +187,71 @@ body {
     transition: none !important;
   }
 }
+
+/* ---------- Livro da home: uma página por vez, folha virando ---------- */
+
+.book {
+  perspective: 2400px;
+}
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px);
+  background-size: 11px 11px;
+  /* lombada: sombra na borda esquerda, como página de livro aberto */
+  box-shadow: inset 14px 0 18px -16px rgb(0 0 0 / 0.45);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-page:focus {
+  outline: none;
+}
+
+.turn-forward {
+  animation: page-turn-forward 760ms cubic-bezier(0.55, 0.06, 0.3, 1) forwards;
+}
+
+.turn-back {
+  animation: page-turn-back 760ms cubic-bezier(0.55, 0.06, 0.3, 1) forwards;
+}
+
+.turn-under {
+  animation: page-under 760ms ease-out forwards;
+}
+
+@keyframes page-turn-forward {
+  from {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: rotateY(-180deg);
+    filter: brightness(0.55);
+  }
+}
+
+@keyframes page-turn-back {
+  from {
+    transform: rotateY(-180deg);
+    filter: brightness(0.55);
+  }
+  to {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes page-under {
+  from {
+    filter: brightness(0.7);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
