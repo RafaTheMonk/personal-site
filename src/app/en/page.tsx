@@ -7,7 +7,7 @@ export const metadata = pageMetadata("en", { description: profile.intro.en, path
 
 export default function Page() {
   return (
-    <SiteShell locale="en">
+    <SiteShell locale="en" book>
       <HomePage locale="en" />
     </SiteShell>
   );

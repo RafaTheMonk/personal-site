@@ -8,7 +8,16 @@ import { GitHubIcon, LinkedInIcon } from "./icons";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+export function SiteShell({
+  locale,
+  book = false,
+  children,
+}: {
+  locale: Locale;
+  /** Home em modo livro: ocupa a tela inteira, sem rolagem da página e sem rodapé. */
+  book?: boolean;
+  children: React.ReactNode;
+}) {
   const t = getUi(locale);
   const home = homePath(locale);
   const nav = [
@@ -19,7 +28,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
   ];
 
   return (
-    <div lang={htmlLang[locale]} className="halftone flex min-h-dvh flex-col">
+    <div lang={htmlLang[locale]} className={`halftone flex flex-col ${book ? "book-shell h-dvh overflow-hidden" : "min-h-dvh"}`}>
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
@@ -50,10 +59,18 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
         </div>
       </header>
 
-      <main id="content" className="flex-1">
+      <main id="content" className={book ? "min-h-0 flex-1" : "flex-1"}>
         {children}
       </main>
 
+      {book ? null : <Footer locale={locale} />}
+    </div>
+  );
+}
+
+export function Footer({ locale }: { locale: Locale }) {
+  const t = getUi(locale);
+  return (
       <footer className="border-t-[3px] border-line bg-bg">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -72,6 +89,5 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
           </div>
         </div>
       </footer>
-    </div>
   );
 }

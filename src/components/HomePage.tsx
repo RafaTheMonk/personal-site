@@ -9,9 +9,11 @@ import { formatMonth, formatPeriod } from "@/lib/dates";
 import { type Locale, projectsPath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
+import { Book } from "./Book";
 import { Burst } from "./Comic";
 import { ContactForm } from "./ContactForm";
 import { Hero } from "./Hero";
+import { Footer } from "./SiteShell";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import { ProjectCard, ProjectRow } from "./ProjectCard";
 import { Section, TagList } from "./Section";
@@ -22,19 +24,29 @@ export function HomePage({ locale }: { locale: Locale }) {
   const featured = projects.filter((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
 
-  return (
-    <>
-      <Hero locale={locale} />
+  const labels = [
+    t.book.cover,
+    t.about,
+    t.projects.title,
+    t.experience.title,
+    t.awards.title,
+    t.writing.title,
+    t.education.title,
+    t.contact.title,
+  ];
 
-      <Section id="about" kicker={chapter(1)} title={t.about}>
+  const pages = [
+      <Hero key="cover" locale={locale} />,
+
+      <Section key="about" id="about" kicker={chapter(1)} title={t.about}>
         <div className="panel max-w-3xl space-y-5 p-6 text-lg leading-relaxed md:p-8">
           {profile.about[locale].map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-      </Section>
+      </Section>,
 
-      <Section id="projects" kicker={chapter(2)} title={t.projects.title} lead={t.projects.lead}>
+      <Section key="projects" id="projects" kicker={chapter(2)} title={t.projects.title} lead={t.projects.lead}>
         <div className="grid gap-8 md:grid-cols-2">
           {featured.map((project, index) => (
             <ProjectCard key={project.slug} project={project} locale={locale} number={index + 1} />
@@ -55,9 +67,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             {t.projects.all}
           </Link>
         </p>
-      </Section>
+      </Section>,
 
-      <Section id="experience" kicker={chapter(3)} title={t.experience.title} lead={t.experience.lead}>
+      <Section key="experience" id="experience" kicker={chapter(3)} title={t.experience.title} lead={t.experience.lead}>
         <ol className="grid gap-6">
           {experience.map((job) => (
             <li key={`${job.org.pt}-${job.start}`} className="panel-sm grid gap-3 p-5 md:grid-cols-[11rem_1fr] md:gap-8 md:p-6">
@@ -86,9 +98,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-      </Section>
+      </Section>,
 
       <Section
+        key="awards"
         id="awards"
         kicker={chapter(4)}
         title={t.awards.title}
@@ -104,9 +117,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-      </Section>
+      </Section>,
 
-      <Section id="writing" kicker={chapter(5)} title={t.writing.title} lead={t.writing.lead}>
+      <Section key="writing" id="writing" kicker={chapter(5)} title={t.writing.title} lead={t.writing.lead}>
         {t.writing.note ? <p className="-mt-6 mb-8 text-sm font-semibold text-muted">{t.writing.note}</p> : null}
         <ul className="panel divide-y-[2.5px] divide-line overflow-hidden">
           {writing.map((article) => (
@@ -126,9 +139,9 @@ export function HomePage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-      </Section>
+      </Section>,
 
-      <Section id="education" kicker={chapter(6)} title={t.education.title}>
+      <Section key="education" id="education" kicker={chapter(6)} title={t.education.title}>
         <div className="grid gap-6 md:grid-cols-2">
           <ul className="panel-sm space-y-5 p-6">
             {education.map((item) => (
@@ -160,28 +173,40 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-      </Section>
+      </Section>,
 
-      <Section id="contact" kicker={chapter(7)} title={t.contact.title}>
-        <div className="grid gap-8 md:grid-cols-[1fr_16rem]">
-          <div className="panel p-6 md:p-8">
-            <p className="balloon mb-10 inline-block px-5 py-3 text-lg font-semibold">
-              <span className="comic-title mr-2 text-2xl text-red">{t.comic.contactBalloon}</span>
-              {t.contact.lead}
-            </p>
-            <ContactForm t={t.contact} />
+      <div key="contact">
+        <Section id="contact" kicker={chapter(7)} title={t.contact.title}>
+          <div className="grid gap-8 md:grid-cols-[1fr_16rem]">
+            <div className="panel p-6 md:p-8">
+              <p className="balloon mb-10 inline-block px-5 py-3 text-lg font-semibold">
+                <span className="comic-title mr-2 text-2xl text-red">{t.comic.contactBalloon}</span>
+                {t.contact.lead}
+              </p>
+              <ContactForm t={t.contact} />
+            </div>
+            <div className="panel-sm h-fit space-y-3 p-5 text-sm font-semibold">
+              <p className="caption text-sm">{t.contact.elsewhere}</p>
+              <a href={site.links.linkedin} className="flex items-center gap-2 hover:text-red">
+                <LinkedInIcon /> LinkedIn
+              </a>
+              <a href={site.links.github} className="flex items-center gap-2 hover:text-red">
+                <GitHubIcon /> GitHub
+              </a>
+            </div>
           </div>
-          <div className="panel-sm h-fit space-y-3 p-5 text-sm font-semibold">
-            <p className="caption text-sm">{t.contact.elsewhere}</p>
-            <a href={site.links.linkedin} className="flex items-center gap-2 hover:text-red">
-              <LinkedInIcon /> LinkedIn
-            </a>
-            <a href={site.links.github} className="flex items-center gap-2 hover:text-red">
-              <GitHubIcon /> GitHub
-            </a>
-          </div>
-        </div>
-      </Section>
+        </Section>
+        <Footer locale={locale} />
+      </div>
+  ];
+
+  return (
+    <>
+      {/* Sem JavaScript, o livro vira uma página comprida normal. */}
+      <noscript>
+        <style>{`.book-shell{height:auto!important;overflow:visible!important}.book{overflow:visible!important}.book-page{position:static!important;visibility:visible!important;overflow:visible!important}.book-nav{display:none!important}`}</style>
+      </noscript>
+      <Book pages={pages} labels={labels} t={t.book} />
     </>
   );
 }

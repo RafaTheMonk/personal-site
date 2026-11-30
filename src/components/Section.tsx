@@ -15,7 +15,9 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="px-5 py-14 md:py-20">
+    // Sem id na <section>: o #hash da URL escolhe a página do livro, e um id igual
+    // faria o navegador rolar o livro por conta própria.
+    <section aria-labelledby={id ? `${id}-title` : undefined} className="px-5 py-14 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="relative mb-8 flex flex-wrap items-end gap-x-5 gap-y-3">
           {kicker ? <span className="caption -rotate-2 text-lg">{kicker}</span> : null}
