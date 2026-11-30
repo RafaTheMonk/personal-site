@@ -31,7 +31,7 @@ export function Burst({
   );
 }
 
-/** Linhas de movimento atrás de um elemento. */
+/** Linhas de movimento atrás de um elemento. A cor vem do `color` (text-*). */
 export function SpeedLines({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 200 200" className={`pointer-events-none ${className}`}>
@@ -48,7 +48,7 @@ export function SpeedLines({ className = "" }: { className?: string }) {
             y1={y1.toFixed(1)}
             x2={x2.toFixed(1)}
             y2={y2.toFixed(1)}
-            stroke="var(--line)"
+            stroke="currentColor"
             strokeWidth={i % 2 ? 2 : 3.5}
             strokeLinecap="round"
             opacity="0.55"

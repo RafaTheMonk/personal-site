@@ -10,8 +10,9 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", dis
 // letreiro de HQ, só nos títulos
 const comic = Bangers({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-bangers", display: "swap" });
 
-// Roda antes da pintura para a página não piscar no tema errado.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+// Roda antes da pintura: escolhe o tema sem piscar e decide se a tela de
+// entrada toca (só na home, uma vez por sessão, nunca com movimento reduzido).
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="dark"}try{var p=location.pathname.replace(/\\/$/,"")||"/";if((p==="/"||p==="/en")&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="play";sessionStorage.setItem("intro","1")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

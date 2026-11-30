@@ -13,6 +13,7 @@ import { Book } from "./Book";
 import { Burst } from "./Comic";
 import { ContactForm } from "./ContactForm";
 import { Hero } from "./Hero";
+import { Intro } from "./Intro";
 import { Footer } from "./SiteShell";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import { ProjectCard, ProjectRow } from "./ProjectCard";
@@ -206,6 +207,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <noscript>
         <style>{`.book-shell{height:auto!important;overflow:visible!important}.book{overflow:visible!important}.book-page{position:static!important;visibility:visible!important;overflow:visible!important}.book-nav{display:none!important}`}</style>
       </noscript>
+      <Intro tagline={t.comic.introTagline} />
       <Book pages={pages} labels={labels} t={t.book} />
     </>
   );

@@ -255,3 +255,98 @@ body {
     filter: brightness(1);
   }
 }
+
+/* ---------- Tela de entrada com a marca Brito's Software ---------- */
+
+#intro {
+  display: none;
+}
+
+[data-intro="play"] #intro {
+  display: grid;
+  animation: intro-out 450ms ease-in 1850ms forwards;
+}
+
+#intro.intro-skip {
+  animation: intro-out 220ms ease-in forwards;
+}
+
+.intro-lines {
+  opacity: 0;
+  animation:
+    intro-fade 400ms ease-out 250ms forwards,
+    intro-spin 9s linear infinite;
+}
+
+.intro-emblem {
+  opacity: 0;
+  animation: intro-pop 620ms cubic-bezier(0.2, 1.6, 0.4, 1) 120ms forwards;
+}
+
+.intro-word {
+  opacity: 0;
+  animation: intro-slide-left 420ms cubic-bezier(0.2, 1.2, 0.4, 1) 520ms forwards;
+}
+
+.intro-ribbon {
+  opacity: 0;
+  animation: intro-slide-right 420ms cubic-bezier(0.2, 1.2, 0.4, 1) 720ms forwards;
+}
+
+.intro-tagline {
+  opacity: 0;
+  animation: intro-fade 380ms ease-out 900ms forwards;
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes intro-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes intro-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes intro-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(-2deg);
+  }
+}
