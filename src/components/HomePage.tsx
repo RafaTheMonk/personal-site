@@ -6,7 +6,7 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { getUi } from "@/content/ui";
 import { formatMonth, formatPeriod } from "@/lib/dates";
-import { type Locale, projectsPath } from "@/lib/i18n";
+import { cvPath, type Locale, projectsPath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { Book } from "./Book";
@@ -16,7 +16,7 @@ import { CopyEmail } from "./CopyEmail";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
 import { Footer } from "./SiteShell";
-import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./icons";
+import { ArrowUpRightIcon, FileIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import { ProjectCard, ProjectRow } from "./ProjectCard";
 import { Section, TagList } from "./Section";
 
@@ -213,6 +213,9 @@ export function HomePage({ locale }: { locale: Locale }) {
               <a href={site.links.github} className="flex items-center gap-2 hover:text-red">
                 <GitHubIcon /> GitHub
               </a>
+              <Link href={cvPath(locale)} className="flex items-center gap-2 hover:text-red">
+                <FileIcon /> {t.nav.cv}
+              </Link>
             </div>
           </div>
         </Section>

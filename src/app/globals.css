@@ -201,6 +201,63 @@ body {
   }
 }
 
+/* ---------- Impressão (currículo em /cv e o PDF que sai dele) ---------- */
+
+@page {
+  size: A4;
+  margin: 13mm 14mm 14mm;
+}
+
+@media print {
+  /* papel branco e tinta preta, mesmo no tema escuro */
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --fg: #141414;
+    --muted: #4a463e;
+    --line: #141414;
+    --red: #c9321f;
+    --blue: #2d68e0;
+    --dot: transparent;
+    color-scheme: light;
+  }
+
+  html {
+    /* tudo em rem encolhe junto: corpo do texto fica perto de 9,5 pt */
+    font-size: 12.5px;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .halftone {
+    background-image: none !important;
+  }
+
+  .cv-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .cv-item,
+  .cv h2 {
+    break-inside: avoid;
+  }
+
+  .cv h2 {
+    break-after: avoid;
+  }
+}
+
 /* ---------- Livro da home: uma página por vez, folha virando ---------- */
 
 .book {

@@ -15,6 +15,16 @@ export function projectsPath(locale: Locale): string {
   return locale === "pt" ? "/projects" : "/en/projects";
 }
 
+/** Currículo numa página só, para ler rápido ou imprimir. */
+export function cvPath(locale: Locale): string {
+  return locale === "pt" ? "/cv" : "/en/cv";
+}
+
+/** PDF do currículo, gerado da página /cv por `npm run cv`. */
+export function cvPdfPath(locale: Locale): string {
+  return locale === "pt" ? "/Rafael-Brito-CV-PT.pdf" : "/Rafael-Brito-CV-EN.pdf";
+}
+
 export function projectPath(locale: Locale, slug: string): string {
   return `${projectsPath(locale)}/${slug}`;
 }

@@ -9,6 +9,8 @@ export const profile = {
     pt: "Aberto a vagas em desenvolvimento, IA e infraestrutura",
     en: "Open to roles in software development, AI and infrastructure",
   } satisfies Localized,
+  /** Cidade, no cabeçalho do currículo. */
+  location: { pt: "Salvador, BA", en: "Salvador, Brazil" } satisfies Localized,
   role: {
     pt: "Engenharia de software com IA, full stack e infraestrutura",
     en: "Software engineering with AI, full stack and infrastructure",

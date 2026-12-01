@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { getUi } from "@/content/ui";
-import { homePath, htmlLang, type Locale } from "@/lib/i18n";
+import { cvPath, homePath, htmlLang, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { BritosEmblem } from "./BritosLogo";
@@ -26,6 +26,7 @@ export function SiteShell({
     { href: `${home}#experience`, label: t.nav.experience },
     { href: `${home}#writing`, label: t.nav.writing },
     { href: `${home}#contact`, label: t.nav.contact },
+    { href: cvPath(locale), label: t.nav.cv },
   ];
 
   return (
@@ -37,7 +38,7 @@ export function SiteShell({
         {t.skip}
       </a>
 
-      <header className="sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
+      <header className="no-print sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
           <Link href={home} className="flex items-center gap-2">
             {/* data-brand-emblem: é aqui que o emblema da tela de entrada pousa */}
@@ -78,7 +79,7 @@ export function SiteShell({
 export function Footer({ locale }: { locale: Locale }) {
   const t = getUi(locale);
   return (
-      <footer className="border-t-[3px] border-line bg-bg">
+      <footer className="no-print border-t-[3px] border-line bg-bg">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-muted">
