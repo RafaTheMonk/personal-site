@@ -11,17 +11,16 @@ import { GitHubIcon, LinkedInIcon } from "./icons";
 /** Topo do site como capa de revista em quadrinhos. */
 export function Hero({ locale }: { locale: Locale }) {
   const t = getUi(locale);
-  const year = new Date().getFullYear();
 
   return (
     <section className="px-5 pb-8 pt-8 md:pt-12">
       <div className="panel relative mx-auto max-w-6xl overflow-hidden">
         {/* faixa de cima da capa */}
         <div className="flex items-center justify-between gap-4 border-b-[3px] border-line bg-red px-4 py-2 text-[#fffaf0] md:px-6">
-          <span className="comic-title hidden text-lg sm:inline md:text-xl">{t.comic.edition}</span>
-          <span className="whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider">
-            {t.comic.issue} · {year}
-          </span>
+          <span className="comic-title text-lg md:text-xl">Brito&apos;s Software</span>
+          <a href={site.links.github} className="whitespace-nowrap font-mono text-xs font-bold hover:underline">
+            @RafaTheMonk
+          </a>
         </div>
 
         <div className="relative grid gap-8 bg-yellow halftone px-5 pb-10 pt-8 text-on-color md:grid-cols-[1.15fr_0.85fr] md:px-10 md:pb-12 md:pt-10">

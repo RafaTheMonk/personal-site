@@ -80,8 +80,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <footer className="border-t-[3px] border-line bg-bg">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="comic-title text-xl text-red">{t.comic.toBeContinued}</p>
-            <p className="mt-1 text-sm text-muted">
+            <p className="text-sm text-muted">
               © {new Date().getFullYear()} {site.name}. {t.footer.made}
             </p>
           </div>

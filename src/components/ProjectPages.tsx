@@ -16,7 +16,6 @@ export function ProjectsIndex({ locale }: { locale: Locale }) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
       <h1 className="comic-title text-6xl md:text-7xl">{t.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">{t.lead}</p>
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} locale={locale} number={index + 1} />

@@ -36,8 +36,8 @@ export function ogImage(locale: Locale) {
             textTransform: "uppercase",
           }}
         >
-          <span>{locale === "pt" ? "Portfólio em quadrinhos" : "A portfolio in comics"}</span>
-          <span>{locale === "pt" ? "Edição nº 1" : "Issue #1"}</span>
+          <span>Brito&apos;s Software</span>
+          <span style={{ fontSize: 24 }}>@RafaTheMonk</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 64px", gap: 20 }}>
           <div style={{ fontSize: 120, fontWeight: 900, letterSpacing: -2, textTransform: "uppercase", lineHeight: 1 }}>

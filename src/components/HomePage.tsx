@@ -10,7 +10,6 @@ import { type Locale, projectsPath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { Book } from "./Book";
-import { Burst } from "./Comic";
 import { ContactForm } from "./ContactForm";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
@@ -21,7 +20,6 @@ import { Section, TagList } from "./Section";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getUi(locale);
-  const chapter = (n: number) => `${t.comic.chapter} ${n}`;
   const featured = projects.filter((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
 
@@ -39,7 +37,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const pages = [
       <Hero key="cover" locale={locale} />,
 
-      <Section key="about" id="about" kicker={chapter(1)} title={t.about}>
+      <Section key="about" id="about" title={t.about}>
         <div className="panel max-w-3xl space-y-5 p-6 text-lg leading-relaxed md:p-8">
           {profile.about[locale].map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -47,7 +45,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </Section>,
 
-      <Section key="projects" id="projects" kicker={chapter(2)} title={t.projects.title} lead={t.projects.lead}>
+      <Section key="projects" id="projects" title={t.projects.title}>
         <div className="grid gap-8 md:grid-cols-2">
           {featured.map((project, index) => (
             <ProjectCard key={project.slug} project={project} locale={locale} number={index + 1} />
@@ -70,7 +68,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </p>
       </Section>,
 
-      <Section key="experience" id="experience" kicker={chapter(3)} title={t.experience.title} lead={t.experience.lead}>
+      <Section key="experience" id="experience" title={t.experience.title}>
         <ol className="grid gap-6">
           {experience.map((job) => (
             <li key={`${job.org.pt}-${job.start}`} className="panel-sm grid gap-3 p-5 md:grid-cols-[11rem_1fr] md:gap-8 md:p-6">
@@ -104,9 +102,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Section
         key="awards"
         id="awards"
-        kicker={chapter(4)}
+       
         title={t.awards.title}
-        aside={<Burst className="size-20 text-base md:size-24 md:text-lg" tone="yellow">{t.comic.awardsBurst}</Burst>}
       >
         <ul className="grid gap-5 md:grid-cols-3">
           {awards.map((award, index) => (
@@ -120,8 +117,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         </ul>
       </Section>,
 
-      <Section key="writing" id="writing" kicker={chapter(5)} title={t.writing.title} lead={t.writing.lead}>
-        {t.writing.note ? <p className="-mt-6 mb-8 text-sm font-semibold text-muted">{t.writing.note}</p> : null}
+      <Section key="writing" id="writing" title={t.writing.title}>
+        {t.writing.note ? <p className="-mt-2 mb-6 text-sm font-semibold text-muted">{t.writing.note}</p> : null}
         <ul className="panel divide-y-[2.5px] divide-line overflow-hidden">
           {writing.map((article) => (
             <li key={article.url}>
@@ -142,7 +139,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </ul>
       </Section>,
 
-      <Section key="education" id="education" kicker={chapter(6)} title={t.education.title}>
+      <Section key="education" id="education" title={t.education.title}>
         <div className="grid gap-6 md:grid-cols-2">
           <ul className="panel-sm space-y-5 p-6">
             {education.map((item) => (
@@ -177,12 +174,11 @@ export function HomePage({ locale }: { locale: Locale }) {
       </Section>,
 
       <div key="contact">
-        <Section id="contact" kicker={chapter(7)} title={t.contact.title}>
+        <Section id="contact" title={t.contact.title}>
           <div className="grid gap-8 md:grid-cols-[1fr_16rem]">
             <div className="panel p-6 md:p-8">
               <p className="balloon mb-10 inline-block px-5 py-3 text-lg font-semibold">
-                <span className="comic-title mr-2 text-2xl text-red">{t.comic.contactBalloon}</span>
-                {t.contact.lead}
+                <span className="comic-title text-2xl text-red">{t.comic.contactBalloon}</span>
               </p>
               <ContactForm t={t.contact} />
             </div>
@@ -207,7 +203,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <noscript>
         <style>{`.book-shell{height:auto!important;overflow:visible!important}.book{overflow:visible!important}.book-page{position:static!important;visibility:visible!important;overflow:visible!important}.book-tabs,.book-pager{display:none!important}.book-scroll{height:auto!important;overflow:visible!important}`}</style>
       </noscript>
-      <Intro tagline={t.comic.introTagline} />
+      <Intro tagline={site.name} />
       <Book pages={pages} labels={labels} t={t.book} />
     </>
   );
