@@ -75,7 +75,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           {experience.map((job) => (
             <li key={`${job.org.pt}-${job.start}`} className="panel-sm grid gap-3 p-5 md:grid-cols-[11rem_1fr] md:gap-8 md:p-6">
               <div className="self-start">
-                <p className={`caption text-sm ${job.end ? "bg-surface-2!" : ""}`}>
+                <p className={`caption text-sm ${job.end ? "bg-surface-2! text-fg!" : ""}`}>
                   {formatPeriod(job.start, job.end, locale)}
                 </p>
               </div>
