@@ -5,19 +5,26 @@ import { useRef } from "react";
 import { pageIndexFromHash } from "@/lib/book";
 import { coverEntrance } from "@/lib/cover-motion";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { duration, ease, introHoldMs, seconds } from "@/lib/motion";
+import { ease, introHoldMs, seconds } from "@/lib/motion";
 
 import { BritosLogo } from "./BritosLogo";
 import { SpeedLines } from "./Comic";
 
-/** Depois disso a tela de entrada da primeira carga já acabou. */
-const INTRO_OVER_MS = introHoldMs + duration.base;
+/**
+ * Com menos que isso até a saída em CSS, o JavaScript não assume mais:
+ * trocar de dono em cima da hora daria um tranco.
+ */
+const TAKEOVER_MARGIN_MS = 250;
 
 /**
- * Até aqui o JavaScript ainda assume a saída. Depois, a saída em CSS está
- * para começar e trocar de dono no meio daria um tranco.
+ * Quanto falta para a saída em CSS começar, pelo relógio da própria animação
+ * (ela só começa quando o estilo chega, e numa rede lenta isso demora).
  */
-const TAKEOVER_LIMIT_MS = introHoldMs - 250;
+function msUntilCssExit(intro: HTMLElement): number | null {
+  const exit = intro.getAnimations().find((a) => a instanceof CSSAnimation && a.animationName === "intro-out");
+  const elapsed = exit?.currentTime;
+  return typeof elapsed === "number" ? introHoldMs - elapsed : null;
+}
 
 /** Tira a marca do <html>: o CSS esconde a tela e ela não volta mais nesta visita. */
 function finishIntro() {
@@ -96,9 +103,11 @@ function exitTimeline(intro: HTMLElement, logo: SVGSVGElement | null) {
  * pediu movimento reduzido.
  *
  * A entrada é em CSS, para funcionar antes do JavaScript. Se o JavaScript
- * chega a tempo, ele assume a saída (emblema voando até o topo). Se chega
- * tarde, a saída em CSS segue sozinha. Nos dois casos a marca do <html> sai
- * no fim, para a tela não tocar de novo ao voltar para a home por um link.
+ * chega antes da saída começar (contando pelo relógio da animação, não da
+ * carga da página), ele assume a saída: emblema voando até o topo e capa
+ * quadro a quadro. Se chega tarde, a saída em CSS segue sozinha. Nos dois
+ * casos a marca do <html> sai no fim, para a tela não tocar de novo ao
+ * voltar para a home por um link.
  */
 export function Intro({ tagline }: { tagline: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -107,16 +116,10 @@ export function Intro({ tagline }: { tagline: string }) {
     const intro = ref.current;
     if (!intro || !contextSafe || document.documentElement.dataset.intro !== "play") return;
 
-    const now = performance.now();
-
-    // Voltou para a home sem recarregar: a entrada já passou, some antes de pintar.
-    if (now > INTRO_OVER_MS) {
-      finishIntro();
-      return;
-    }
+    const remaining = msUntilCssExit(intro);
 
     // Chegou tarde: o CSS já está tirando a tela. Pular só acelera a saída dele.
-    if (now > TAKEOVER_LIMIT_MS) {
+    if (remaining === null || remaining < TAKEOVER_MARGIN_MS) {
       const skip = () => intro.classList.add("intro-skip");
       const onEnd = (event: AnimationEvent) => {
         if (event.target === intro && event.animationName === "intro-out") finishIntro();
@@ -144,7 +147,7 @@ export function Intro({ tagline }: { tagline: string }) {
       window.clearTimeout(timer);
       exitTimeline(intro, logo).timeScale(fast ? 1.6 : 1);
     });
-    const timer = window.setTimeout(() => leave(false), introHoldMs - now);
+    const timer = window.setTimeout(() => leave(false), remaining);
     const skip = () => leave(true);
     intro.addEventListener("click", skip);
     window.addEventListener("keydown", skip);
@@ -153,6 +156,8 @@ export function Intro({ tagline }: { tagline: string }) {
       window.clearTimeout(timer);
       intro.removeEventListener("click", skip);
       window.removeEventListener("keydown", skip);
+      // saiu da home no meio da saída (ex.: trocou de idioma): a entrada não volta
+      if (leaving) finishIntro();
     };
   });
 
