@@ -23,6 +23,17 @@
   --live: #1d9a55;
   --on-color: #141414;
   color-scheme: light;
+
+  /* Movimento: os mesmos valores de src/lib/motion.ts (um teste confere). */
+  --dur-press: 120ms; /* botão afundando, hover */
+  --dur-fast: 220ms; /* elemento pequeno */
+  --dur-base: 420ms; /* bloco, balão, marca */
+  --dur-slow: 620ms; /* virada de página, estouro grande */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* chega e para */
+  --ease-in: cubic-bezier(0.3, 0, 1, 1); /* sai de cena */
+  --ease-pow: cubic-bezier(0.2, 1.2, 0.4, 1); /* impacto, passada pequena */
+  --ease-pop: cubic-bezier(0.2, 1.6, 0.4, 1); /* estouro, passada grande */
+  --intro-hold: 1850ms; /* tela de entrada parada antes de sair */
 }
 
 [data-theme="dark"] {
@@ -110,7 +121,9 @@
   border: 2.5px solid var(--line);
   border-radius: 999px;
   box-shadow: 4px 4px 0 var(--shadow);
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out);
   &:hover {
     transform: translate(-1px, -1px);
     box-shadow: 5px 5px 0 var(--shadow);
@@ -240,11 +253,11 @@ body {
  * então girar até 180° era metade do tempo sem nada para ver.
  */
 .turn-forward {
-  animation: page-turn-forward 620ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+  animation: page-turn-forward var(--dur-slow) cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
 
 .turn-back {
-  animation: page-turn-back 620ms cubic-bezier(0.3, 0, 0.2, 1) forwards;
+  animation: page-turn-back var(--dur-slow) cubic-bezier(0.3, 0, 0.2, 1) forwards;
 }
 
 .turn-forward::after,
@@ -253,16 +266,16 @@ body {
 }
 
 .turn-forward::after {
-  animation: shade-in 620ms ease-in forwards;
+  animation: shade-in var(--dur-slow) var(--ease-in) forwards;
 }
 
 .turn-back::after {
-  animation: shade-out 620ms ease-out forwards;
+  animation: shade-out var(--dur-slow) var(--ease-out) forwards;
 }
 
 .turn-under::after {
   background: rgb(0 0 0 / 0.3);
-  animation: shade-out 620ms ease-out forwards;
+  animation: shade-out var(--dur-slow) var(--ease-out) forwards;
 }
 
 @keyframes page-turn-forward {
@@ -317,38 +330,38 @@ body {
 
 [data-intro="play"] #intro {
   display: grid;
-  animation: intro-out 450ms ease-in 1850ms forwards;
+  animation: intro-out var(--dur-base) var(--ease-in) var(--intro-hold) forwards;
 }
 
 #intro.intro-skip {
-  animation: intro-out 220ms ease-in forwards;
+  animation: intro-out var(--dur-fast) var(--ease-in) forwards;
 }
 
 .intro-lines {
   opacity: 0;
   animation:
-    intro-fade 400ms ease-out 250ms forwards,
+    intro-fade var(--dur-base) var(--ease-out) 250ms forwards,
     intro-spin 9s linear infinite;
 }
 
 .intro-emblem {
   opacity: 0;
-  animation: intro-pop 620ms cubic-bezier(0.2, 1.6, 0.4, 1) 120ms forwards;
+  animation: intro-pop var(--dur-slow) var(--ease-pop) 120ms forwards;
 }
 
 .intro-word {
   opacity: 0;
-  animation: intro-slide-left 420ms cubic-bezier(0.2, 1.2, 0.4, 1) 520ms forwards;
+  animation: intro-slide-left var(--dur-base) var(--ease-pow) 520ms forwards;
 }
 
 .intro-ribbon {
   opacity: 0;
-  animation: intro-slide-right 420ms cubic-bezier(0.2, 1.2, 0.4, 1) 720ms forwards;
+  animation: intro-slide-right var(--dur-base) var(--ease-pow) 720ms forwards;
 }
 
 .intro-tagline {
   opacity: 0;
-  animation: intro-fade 380ms ease-out 900ms forwards;
+  animation: intro-fade var(--dur-base) var(--ease-out) 900ms forwards;
 }
 
 @keyframes intro-out {

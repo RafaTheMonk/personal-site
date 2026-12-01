@@ -4,12 +4,13 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 import type { Ui } from "@/content/ui";
 import { bookPages, hashForPage, pageIndexFromHash } from "@/lib/book";
+import { duration } from "@/lib/motion";
 import { playPageTurn } from "@/lib/sound";
 
 type Turn = { from: number; to: number; dir: "forward" | "back" };
 
-/** Tem que bater com a duração das animações .turn-* no globals.css. */
-const TURN_MS = 620;
+/** As animações .turn-* do globals.css usam a mesma duração (--dur-slow). */
+const TURN_MS = duration.slow;
 const SOUND_KEY = "page-sound";
 
 // Preferência de som guardada no navegador, lida sem piscar na hidratação.
