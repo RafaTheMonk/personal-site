@@ -21,13 +21,11 @@ export const profile = {
   about: {
     pt: [
       "Estudo Engenharia de Software na UCSAL e no TCU desenvolvo com agentes de IA como motor principal, usando Claude Code, MCP e engenharia de contexto. Trabalho perto do time do ChatTCU, que cerca de 80% dos servidores do tribunal usam todo dia.",
-      "Na Cassi Turismo cuido de servidores Linux e Windows Server, firewall, VPN e da rede de mais de 100 pessoas. Na Fábrica de Software da UCSAL faço backend em Java com Spring Boot. Essa mistura me fez gostar de software que aguenta produção, com log, permissão e backup pensados desde o começo.",
-      "Gosto de medir antes de afirmar. Escrevo sobre IA, Linux e segurança, e boa parte do que construo fica em código aberto.",
+      "Na Cassi Turismo cuido de servidores Linux e Windows Server, firewall, VPN e da rede de mais de 100 pessoas. Na Fábrica de Software da UCSAL faço backend em Java com Spring Boot, e escrevo no LinkedIn sobre IA, Linux e segurança.",
     ],
     en: [
       "I study Software Engineering at UCSAL, and at TCU I build software with AI agents as the main engine, using Claude Code, MCP and context engineering. I work close to the ChatTCU team, whose assistant is used daily by about 80% of the court's staff.",
-      "At Cassi Turismo I manage Linux and Windows servers, firewall, VPN and the network for 100+ people. At UCSAL's Software Factory I work on Java and Spring Boot backends. This mix made me care about software that holds up in production, with logging, permissions and backups planned from day one.",
-      "I like to measure before I claim. I write about AI, Linux and security, and a good part of what I build is open source.",
+      "At Cassi Turismo I manage Linux and Windows servers, firewall, VPN and the network for 100+ people. At UCSAL's Software Factory I work on Java and Spring Boot backends, and I write on LinkedIn about AI, Linux and security.",
     ],
   } satisfies Localized<string[]>,
   /** Destaques rápidos do topo. */
