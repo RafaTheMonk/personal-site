@@ -14,6 +14,8 @@ function resolveSiteUrl(): string {
 export const site = {
   name: "Rafael Brito",
   url: resolveSiteUrl(),
+  /** Aparece no contato e no currículo. É o mesmo das candidaturas. */
+  email: "rafaelbritovaladares@gmail.com",
   links: {
     github: "https://github.com/RafaTheMonk",
     linkedin: "https://www.linkedin.com/in/rafael-brito-ba3021b4",

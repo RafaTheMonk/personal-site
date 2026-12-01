@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 import { Book } from "./Book";
 import { AiPractice, SkillsProof } from "./Proof";
 import { ContactForm } from "./ContactForm";
+import { CopyEmail } from "./CopyEmail";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
 import { Footer } from "./SiteShell";
@@ -205,6 +206,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <div className="panel-sm h-fit space-y-3 p-5 text-sm font-semibold">
               <p className="caption text-sm">{t.contact.elsewhere}</p>
+              <CopyEmail email={site.email} copy={t.contact.copyEmail} copied={t.contact.copied} />
               <a href={site.links.linkedin} className="flex items-center gap-2 hover:text-red">
                 <LinkedInIcon /> LinkedIn
               </a>

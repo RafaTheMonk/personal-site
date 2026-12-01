@@ -46,6 +46,8 @@ const ui = {
         message: "Escreva a mensagem.",
       },
       elsewhere: "Também estou em",
+      copyEmail: "Copiar e-mail",
+      copied: "E-mail copiado",
     },
     footer: { made: "Feito com Next.js e publicado na Vercel.", code: "Código do site" },
     book: {
@@ -114,6 +116,8 @@ const ui = {
         message: "Please write a message.",
       },
       elsewhere: "Also on",
+      copyEmail: "Copy email",
+      copied: "Email copied",
     },
     footer: { made: "Built with Next.js and deployed on Vercel.", code: "Site source" },
     book: {
