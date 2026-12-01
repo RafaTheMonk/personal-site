@@ -18,6 +18,13 @@ export function formatMonth(value: string, locale: Locale): string {
   return `${MONTHS[locale][index]} ${year}`;
 }
 
+const SINCE: Record<Locale, string> = { pt: "desde", en: "since" };
+
+/** "desde mai 2026" ou "since May 2026". */
+export function formatSince(start: string, locale: Locale): string {
+  return `${SINCE[locale]} ${formatMonth(start, locale)}`;
+}
+
 export function formatPeriod(start: string, end: string | undefined, locale: Locale): string {
   const from = formatMonth(start, locale);
   const to = end ? formatMonth(end, locale) : PRESENT[locale];

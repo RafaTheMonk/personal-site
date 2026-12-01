@@ -31,18 +31,21 @@ export const profile = {
   now: [
     {
       org: "TCU",
+      start: "2026-05",
       role: { pt: "Estágio em Engenharia de Software", en: "Software Engineering Intern" },
       detail: { pt: "Agentes de IA, MCP e engenharia de contexto", en: "AI agents, MCP and context engineering" },
     },
     {
       org: "Cassi Turismo",
+      start: "2026-03",
       role: { pt: "Analista de Infraestrutura de TI", en: "IT Infrastructure Analyst" },
       detail: { pt: "Linux, Windows Server, firewall e VPN", en: "Linux, Windows Server, firewall and VPN" },
     },
     {
       org: "SENAI Bahia",
+      start: "2026-06",
       role: { pt: "Professor", en: "Instructor" },
       detail: { pt: "Dados, IA e banco de dados", en: "Data, AI and databases" },
     },
-  ] satisfies { org: string; role: Localized; detail: Localized }[],
+  ] satisfies { org: string; start: string; role: Localized; detail: Localized }[],
 };
