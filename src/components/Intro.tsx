@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-import { duration, introHoldMs } from "@/lib/motion";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { duration, ease, introHoldMs, seconds } from "@/lib/motion";
 
 import { BritosLogo } from "./BritosLogo";
 import { SpeedLines } from "./Comic";
@@ -10,56 +11,158 @@ import { SpeedLines } from "./Comic";
 /** Depois disso a tela de entrada da primeira carga já acabou. */
 const INTRO_OVER_MS = introHoldMs + duration.base;
 
+/**
+ * Até aqui o JavaScript ainda assume a saída. Depois, a saída em CSS está
+ * para começar e trocar de dono no meio daria um tranco.
+ */
+const TAKEOVER_LIMIT_MS = introHoldMs - 250;
+
 /** Tira a marca do <html>: o CSS esconde a tela e ela não volta mais nesta visita. */
 function finishIntro() {
   delete document.documentElement.dataset.intro;
 }
 
 /**
+ * Saída da tela de entrada: o letreiro some, o fundo amarelo se desfaz e o
+ * emblema voa girando até o logo do topo, que pousa com um tranquinho.
+ */
+function exitTimeline(intro: HTMLElement, logo: SVGSVGElement | null) {
+  const emblem = intro.querySelector<SVGSVGElement>("[data-intro-emblem]");
+  const backdrop = intro.querySelector("[data-intro-backdrop]");
+  const fades = intro.querySelectorAll("[data-intro-fade]");
+
+  intro.style.pointerEvents = "none";
+  const tl = gsap.timeline({
+    onComplete: () => {
+      finishIntro();
+      if (logo) {
+        logo.style.transition = "";
+        gsap.set(logo, { clearProps: "opacity,visibility,transform" });
+      }
+    },
+  });
+
+  tl.to(fades, { autoAlpha: 0, scale: 0.94, duration: seconds.fast, ease: ease.in }, 0).to(
+    backdrop,
+    { autoAlpha: 0, duration: seconds.base, ease: ease.out },
+    seconds.fast * 0.6,
+  );
+
+  const to = logo?.getBoundingClientRect();
+  if (!emblem || !logo || !to || to.width === 0) {
+    // sem logo visível no topo, o emblema só some junto com o resto
+    if (emblem) tl.to(emblem, { autoAlpha: 0, duration: seconds.fast, ease: ease.in }, 0);
+    if (logo) tl.set(logo, { autoAlpha: 1 }, 0);
+    return tl;
+  }
+
+  // a entrada em CSS (intro-pop) prende o transform; sai dela no estado final
+  emblem.style.animation = "none";
+  gsap.set(emblem, { opacity: 1 });
+  const from = emblem.getBoundingClientRect();
+  // o logo tem transição de hover no transform, que brigaria com o GSAP
+  logo.style.transition = "none";
+
+  const flight = seconds.slow + 0.13;
+  tl.to(
+    emblem,
+    {
+      x: to.left + to.width / 2 - (from.left + from.width / 2),
+      y: to.top + to.height / 2 - (from.top + from.height / 2),
+      scale: to.width / from.width,
+      rotation: -360,
+      duration: flight,
+      ease: ease.travel,
+    },
+    0.05,
+  )
+    .set(emblem, { autoAlpha: 0 })
+    .set(logo, { autoAlpha: 1 }, "<")
+    .fromTo(logo, { scale: 1.35 }, { scale: 1, duration: seconds.base, ease: ease.pop }, "<");
+
+  return tl;
+}
+
+/**
  * Tela de entrada com a marca. Quem decide se ela aparece é o script do
  * <head> (layout.tsx): só na home, uma vez por sessão e nunca para quem
- * pediu movimento reduzido. A animação é toda em CSS; aqui só tem o "pular"
- * e o fim, que apaga a marca para a tela não tocar de novo quando a pessoa
- * volta para a home por um link do próprio site.
+ * pediu movimento reduzido.
+ *
+ * A entrada é em CSS, para funcionar antes do JavaScript. Se o JavaScript
+ * chega a tempo, ele assume a saída (emblema voando até o topo). Se chega
+ * tarde, a saída em CSS segue sozinha. Nos dois casos a marca do <html> sai
+ * no fim, para a tela não tocar de novo ao voltar para a home por um link.
  */
 export function Intro({ tagline }: { tagline: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [skipped, setSkipped] = useState(false);
 
-  // Voltou para a home sem recarregar: a entrada já passou, some antes de pintar.
-  useLayoutEffect(() => {
-    if (document.documentElement.dataset.intro === "play" && performance.now() > INTRO_OVER_MS) finishIntro();
-  }, []);
+  useGSAP((_context, contextSafe) => {
+    const intro = ref.current;
+    if (!intro || !contextSafe || document.documentElement.dataset.intro !== "play") return;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || document.documentElement.dataset.intro !== "play") return;
-    const skip = () => setSkipped(true);
-    const onEnd = (event: AnimationEvent) => {
-      if (event.target === el && event.animationName === "intro-out") finishIntro();
-    };
-    window.addEventListener("keydown", skip, { once: true });
-    el.addEventListener("animationend", onEnd);
+    const now = performance.now();
+
+    // Voltou para a home sem recarregar: a entrada já passou, some antes de pintar.
+    if (now > INTRO_OVER_MS) {
+      finishIntro();
+      return;
+    }
+
+    // Chegou tarde: o CSS já está tirando a tela. Pular só acelera a saída dele.
+    if (now > TAKEOVER_LIMIT_MS) {
+      const skip = () => intro.classList.add("intro-skip");
+      const onEnd = (event: AnimationEvent) => {
+        if (event.target === intro && event.animationName === "intro-out") finishIntro();
+      };
+      intro.addEventListener("click", skip);
+      intro.addEventListener("animationend", onEnd);
+      window.addEventListener("keydown", skip, { once: true });
+      return () => {
+        intro.removeEventListener("click", skip);
+        intro.removeEventListener("animationend", onEnd);
+        window.removeEventListener("keydown", skip);
+      };
+    }
+
+    // Chegou a tempo: o JavaScript assume a saída.
+    intro.style.animation = "none";
+    const logo = document.querySelector<SVGSVGElement>("[data-brand-emblem]");
+    // o logo do topo fica escondido até o emblema pousar nele
+    if (logo) gsap.set(logo, { autoAlpha: 0 });
+
+    let leaving = false;
+    const leave = contextSafe((fast: boolean) => {
+      if (leaving) return;
+      leaving = true;
+      window.clearTimeout(timer);
+      exitTimeline(intro, logo).timeScale(fast ? 1.6 : 1);
+    });
+    const timer = window.setTimeout(() => leave(false), introHoldMs - now);
+    const skip = () => leave(true);
+    intro.addEventListener("click", skip);
+    window.addEventListener("keydown", skip);
+
     return () => {
+      window.clearTimeout(timer);
+      intro.removeEventListener("click", skip);
       window.removeEventListener("keydown", skip);
-      el.removeEventListener("animationend", onEnd);
     };
-  }, []);
+  });
 
   return (
-    <div
-      ref={ref}
-      id="intro"
-      aria-hidden="true"
-      onClick={() => setSkipped(true)}
-      className={`halftone fixed inset-0 z-[60] place-items-center overflow-hidden bg-[#ffd23f] ${skipped ? "intro-skip" : ""}`}
-    >
-      <SpeedLines className="intro-lines absolute size-[160vmax] max-w-none text-[#141414]" />
+    <div ref={ref} id="intro" aria-hidden="true" className="fixed inset-0 z-[60] place-items-center overflow-hidden">
+      {/* fundo, linhas e letreiro em camadas separadas: somem sem levar o emblema junto */}
+      <div data-intro-backdrop className="halftone absolute inset-0 bg-[#ffd23f]" />
+      <div data-intro-fade className="absolute inset-0 overflow-hidden">
+        <SpeedLines className="intro-lines absolute left-1/2 top-1/2 size-[160vmax] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#141414]" />
+      </div>
       <div className="relative flex flex-col items-center gap-6 px-6">
         <BritosLogo animated className="text-[2.6rem] sm:text-[4.2rem] md:text-[5.6rem]" />
-        <p className="intro-tagline rounded-full border-[3px] border-[#141414] bg-[#fffaf0] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#141414] shadow-[4px_4px_0_#141414] sm:text-sm">
-          {tagline}
-        </p>
+        <div data-intro-fade>
+          <p className="intro-tagline rounded-full border-[3px] border-[#141414] bg-[#fffaf0] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#141414] shadow-[4px_4px_0_#141414] sm:text-sm">
+            {tagline}
+          </p>
+        </div>
       </div>
     </div>
   );

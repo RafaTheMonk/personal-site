@@ -40,7 +40,8 @@ export function SiteShell({
       <header className="sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
           <Link href={home} className="flex items-center gap-2">
-            <BritosEmblem className="size-10 shrink-0 transition-transform hover:-rotate-12" />
+            {/* data-brand-emblem: é aqui que o emblema da tela de entrada pousa */}
+            <BritosEmblem data-brand-emblem className="size-10 shrink-0 transition-transform hover:-rotate-12" />
             <span className="comic-title text-2xl">
               Rafael <span className="text-red">Brito</span>
             </span>
