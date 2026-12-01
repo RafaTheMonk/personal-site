@@ -17,13 +17,21 @@ import { SpeedLines } from "./Comic";
 const TAKEOVER_MARGIN_MS = 250;
 
 /**
- * Quanto falta para a saída em CSS começar, pelo relógio da própria animação
- * (ela só começa quando o estilo chega, e numa rede lenta isso demora).
+ * Quanto falta para a saída começar, pelo relógio da própria animação em CSS
+ * (ela só começa quando o estilo chega, e numa rede lenta isso demora). O
+ * horário fica guardado no elemento: se o React montar a tela de novo (no
+ * modo de desenvolvimento ele monta duas vezes), a animação em CSS já foi
+ * desligada e o relógio dela não existe mais.
  */
-function msUntilCssExit(intro: HTMLElement): number | null {
+function msUntilExit(intro: HTMLElement): number | null {
+  const saved = Number(intro.dataset.exitAt);
+  if (saved) return saved - performance.now();
   const exit = intro.getAnimations().find((a) => a instanceof CSSAnimation && a.animationName === "intro-out");
   const elapsed = exit?.currentTime;
-  return typeof elapsed === "number" ? introHoldMs - elapsed : null;
+  if (typeof elapsed !== "number") return null;
+  const remaining = introHoldMs - elapsed;
+  intro.dataset.exitAt = String(performance.now() + remaining);
+  return remaining;
 }
 
 /** Tira a marca do <html>: o CSS esconde a tela e ela não volta mais nesta visita. */
@@ -116,10 +124,12 @@ export function Intro({ tagline }: { tagline: string }) {
     const intro = ref.current;
     if (!intro || !contextSafe || document.documentElement.dataset.intro !== "play") return;
 
-    const remaining = msUntilCssExit(intro);
+    const remaining = msUntilExit(intro);
+    // a saída em CSS já foi desligada por uma montagem anterior: o JavaScript é o único dono
+    const cssOff = intro.style.animation !== "";
 
     // Chegou tarde: o CSS já está tirando a tela. Pular só acelera a saída dele.
-    if (remaining === null || remaining < TAKEOVER_MARGIN_MS) {
+    if (!cssOff && (remaining === null || remaining < TAKEOVER_MARGIN_MS)) {
       const skip = () => intro.classList.add("intro-skip");
       const onEnd = (event: AnimationEvent) => {
         if (event.target === intro && event.animationName === "intro-out") finishIntro();
@@ -147,7 +157,7 @@ export function Intro({ tagline }: { tagline: string }) {
       window.clearTimeout(timer);
       exitTimeline(intro, logo).timeScale(fast ? 1.6 : 1);
     });
-    const timer = window.setTimeout(() => leave(false), remaining);
+    const timer = window.setTimeout(() => leave(false), Math.max(0, remaining ?? 0));
     const skip = () => leave(true);
     intro.addEventListener("click", skip);
     window.addEventListener("keydown", skip);
