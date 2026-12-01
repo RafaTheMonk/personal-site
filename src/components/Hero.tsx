@@ -33,7 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#1d9a55] opacity-70" />
                 <span className="relative inline-flex size-2 rounded-full bg-[#1d9a55]" />
               </span>
-              {profile.availability[locale]} · {profile.location[locale]}
+              {profile.availability[locale]}
             </p>
 
             <h1 className="comic-title mt-3 text-[3rem] text-[#141414] [text-shadow:4px_4px_0_#fffaf0,7px_7px_0_#141414] sm:text-[5rem] md:mt-[2vh] md:text-[clamp(3.5rem,10.5vh,7rem)]">

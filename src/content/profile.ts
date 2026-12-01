@@ -5,7 +5,6 @@ import type { Localized } from "@/lib/i18n";
  * aqui e dê push: a Vercel publica sozinha.
  */
 export const profile = {
-  location: { pt: "Salvador, Bahia", en: "Salvador, Brazil" } satisfies Localized,
   availability: {
     pt: "Aberto a vagas em desenvolvimento, IA e infraestrutura",
     en: "Open to roles in software development, AI and infrastructure",
