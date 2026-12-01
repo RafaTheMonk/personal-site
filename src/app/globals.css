@@ -16,7 +16,7 @@
   --shadow: #141414; /* sombra dura */
   --dot: rgb(20 20 20 / 0.13); /* retícula */
   --yellow: #ffd23f;
-  --red: #e5402b;
+  --red: #c9321f; /* 5,1:1 no creme e 4,6:1 no papel, passa no WCAG AA */
   --blue: #2d68e0;
   --accent: #2d68e0;
   --accent-soft: #ffd23f;

@@ -11,7 +11,7 @@ export function LocaleSwitch({ label, short }: { label: string; short: string })
   return (
     <Link
       href={switchLocalePath(pathname)}
-      aria-label={label}
+      aria-label={`${short}, ${label}`}
       title={label}
       className="comic-btn grid h-9 min-w-9 place-items-center bg-yellow px-2.5 font-mono text-xs font-bold text-on-color"
     >
