@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n";
 const ui = {
   pt: {
     skip: "Pular para o conteúdo",
-    nav: { projects: "Projetos", experience: "Experiência", writing: "Escrita", contact: "Contato" },
+    nav: { projects: "Projetos", experience: "Experiência", writing: "Artigos", contact: "Contato" },
     switchTo: "English",
     switchToShort: "EN",
     theme: "Trocar tema claro e escuro",
@@ -29,7 +29,7 @@ const ui = {
     },
     experience: { title: "Experiência", lead: "Onde trabalho e trabalhei." },
     awards: { title: "Prêmios" },
-    writing: { title: "Escrita", lead: "Artigos no LinkedIn sobre o que aprendo fazendo.", note: "" },
+    writing: { title: "Artigos", lead: "Textos no LinkedIn sobre o que aprendo fazendo.", note: "" },
     education: { title: "Formação", certificates: "Certificados", communities: "Comunidades", languages: "Idiomas" },
     contact: {
       title: "Contato",
@@ -50,7 +50,10 @@ const ui = {
     },
     footer: { made: "Feito com Next.js e publicado na Vercel.", code: "Código do site" },
     book: {
-      cover: "Capa",
+      cover: "Início",
+      tabs: "Seções do portfólio",
+      nextPage: "Próxima",
+      prevPage: "Anterior",
       prev: "Página anterior",
       next: "Próxima página",
       page: "Página",
@@ -75,7 +78,7 @@ const ui = {
   },
   en: {
     skip: "Skip to content",
-    nav: { projects: "Projects", experience: "Experience", writing: "Writing", contact: "Contact" },
+    nav: { projects: "Projects", experience: "Experience", writing: "Articles", contact: "Contact" },
     switchTo: "Português",
     switchToShort: "PT",
     theme: "Toggle light and dark theme",
@@ -101,8 +104,8 @@ const ui = {
     experience: { title: "Experience", lead: "Where I work and have worked." },
     awards: { title: "Awards" },
     writing: {
-      title: "Writing",
-      lead: "LinkedIn articles about what I learn by building.",
+      title: "Articles",
+      lead: "Pieces on LinkedIn about what I learn by building.",
       note: "Articles are in Portuguese.",
     },
     education: { title: "Education", certificates: "Certificates", communities: "Communities", languages: "Languages" },
@@ -125,7 +128,10 @@ const ui = {
     },
     footer: { made: "Built with Next.js and deployed on Vercel.", code: "Site source" },
     book: {
-      cover: "Cover",
+      cover: "Home",
+      tabs: "Portfolio sections",
+      nextPage: "Next",
+      prevPage: "Previous",
       prev: "Previous page",
       next: "Next page",
       page: "Page",

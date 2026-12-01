@@ -205,7 +205,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       {/* Sem JavaScript, o livro vira uma página comprida normal. */}
       <noscript>
-        <style>{`.book-shell{height:auto!important;overflow:visible!important}.book{overflow:visible!important}.book-page{position:static!important;visibility:visible!important;overflow:visible!important}.book-nav{display:none!important}`}</style>
+        <style>{`.book-shell{height:auto!important;overflow:visible!important}.book{overflow:visible!important}.book-page{position:static!important;visibility:visible!important;overflow:visible!important}.book-tabs,.book-pager{display:none!important}.book-scroll{height:auto!important;overflow:visible!important}`}</style>
       </noscript>
       <Intro tagline={t.comic.introTagline} />
       <Book pages={pages} labels={labels} t={t.book} />

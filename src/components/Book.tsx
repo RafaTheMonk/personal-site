@@ -9,7 +9,7 @@ import { playPageTurn } from "@/lib/sound";
 type Turn = { from: number; to: number; dir: "forward" | "back" };
 
 /** Tem que bater com a duração das animações .turn-* no globals.css. */
-const TURN_MS = 760;
+const TURN_MS = 620;
 const SOUND_KEY = "page-sound";
 
 // Preferência de som guardada no navegador, lida sem piscar na hidratação.
@@ -49,7 +49,8 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
   const [announce, setAnnounce] = useState("");
   const sound = useSyncExternalStore(subscribeSound, readSound, () => true);
 
-  const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const currentRef = useRef(0);
   const busy = useRef(false);
   const soundRef = useRef(sound);
@@ -72,14 +73,17 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
       setAnnounce(`${t.page} ${target + 1} ${t.of} ${pages.length}: ${labels[target]}`);
       if (withSound && soundRef.current) playPageTurn();
 
-      const page = pageRefs.current[target];
-      page?.scrollTo({ top: 0 });
+      // a aba ativa aparece inteira na faixa (no celular a faixa rola de lado)
+      tabRefs.current[target]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+
+      const scroller = scrollRefs.current[target];
+      scroller?.scrollTo({ top: 0 });
 
       const settle = () => {
         setTurn(null);
         setCurrent(target);
         busy.current = false;
-        page?.focus({ preventScroll: true });
+        scroller?.focus({ preventScroll: true });
       };
 
       if (!animate || prefersReducedMotion()) {
@@ -93,7 +97,7 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
     [labels, pages.length, t.of, t.page],
   );
 
-  // Abre na página do #hash e acompanha o voltar do navegador e os links do menu.
+  // Abre na página do #hash e acompanha o voltar do navegador e os links.
   useEffect(() => {
     const sync = () => goTo(pageIndexFromHash(window.location.hash), { push: false });
     const start = pageIndexFromHash(window.location.hash);
@@ -136,6 +140,45 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
 
   return (
     <div className="flex h-full flex-col">
+      <nav aria-label={t.tabs} className="book-tabs relative z-20 shrink-0 border-b-[3px] border-line bg-bg">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 sm:px-5">
+          <ul className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-2.5 sm:gap-2">
+            {labels.map((label, index) => {
+              const active = index === current;
+              return (
+                <li key={label} className="shrink-0">
+                  <button
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-md border-[2.5px] px-3 py-1 text-xs font-bold uppercase tracking-wide transition-colors sm:text-sm ${
+                      active
+                        ? "border-line bg-yellow text-on-color shadow-[3px_3px_0_var(--shadow)]"
+                        : "border-transparent hover:border-line hover:bg-surface"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <button
+            type="button"
+            onClick={() => writeSound(!sound)}
+            aria-pressed={sound}
+            aria-label={sound ? t.soundOn : t.soundOff}
+            title={sound ? t.soundOn : t.soundOff}
+            className="comic-btn grid size-9 shrink-0 place-items-center bg-surface text-base"
+          >
+            <span aria-hidden="true">{sound ? "🔊" : "🔈"}</span>
+          </button>
+        </div>
+      </nav>
+
       <div
         className="book relative min-h-0 flex-1 overflow-hidden"
         onPointerDown={onPointerDown}
@@ -158,83 +201,54 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
             if (isFrom) [motion, layer] = ["turn-under", 1];
           }
 
+          const prev = index - 1;
+          const next = index + 1;
+
           return (
+            // moldura que gira; o miolo dentro dela é que rola
             <div
               key={bookPages[index]}
-              ref={(el) => {
-                pageRefs.current[index] = el;
-              }}
               data-page={bookPages[index]}
-              tabIndex={-1}
               inert={!isCurrent}
               aria-hidden={!isCurrent}
               className={`book-page ${motion}`}
               style={{ zIndex: layer, visibility: visible ? "visible" : "hidden" }}
             >
-              {node}
+              <div
+                ref={(el) => {
+                  scrollRefs.current[index] = el;
+                }}
+                tabIndex={-1}
+                className="book-scroll"
+              >
+                {node}
+                <div className="book-pager mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 pb-10">
+                  {prev >= 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => goTo(prev)}
+                      className="comic-btn bg-surface px-4 py-2 text-sm font-bold"
+                    >
+                      ‹ {t.prevPage}: {labels[prev]}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  {next < pages.length ? (
+                    <button
+                      type="button"
+                      onClick={() => goTo(next)}
+                      className="comic-btn bg-yellow px-4 py-2 text-sm font-bold text-on-color"
+                    >
+                      {t.nextPage}: {labels[next]} ›
+                    </button>
+                  ) : null}
+                </div>
+              </div>
             </div>
           );
         })}
       </div>
-
-      <nav
-        aria-label={t.hint}
-        className="book-nav relative z-10 flex h-14 shrink-0 items-center gap-2 border-t-[3px] border-line bg-bg px-3 sm:gap-4 sm:px-5"
-      >
-        <button
-          type="button"
-          onClick={() => goTo(current - 1)}
-          disabled={current === 0}
-          aria-label={t.prev}
-          className="comic-btn flex h-9 items-center gap-1 bg-surface px-3 text-sm font-bold disabled:pointer-events-none disabled:opacity-40"
-        >
-          <span aria-hidden="true">‹</span>
-          <span className="hidden sm:inline">{t.prev}</span>
-        </button>
-
-        <ol className="mx-auto flex items-center gap-1.5 sm:gap-2">
-          {labels.map((label, index) => (
-            <li key={label}>
-              <button
-                type="button"
-                onClick={() => goTo(index)}
-                aria-label={label}
-                aria-current={index === current ? "page" : undefined}
-                title={label}
-                className={`block h-3 rounded-full border-2 border-line transition-all ${
-                  index === current ? "w-7 bg-red" : "w-3 bg-surface hover:bg-yellow"
-                }`}
-              />
-            </li>
-          ))}
-        </ol>
-
-        <span className="hidden font-mono text-xs font-bold md:inline">
-          {labels[current]} · {current + 1}/{pages.length}
-        </span>
-
-        <button
-          type="button"
-          onClick={() => writeSound(!sound)}
-          aria-pressed={sound}
-          aria-label={sound ? t.soundOn : t.soundOff}
-          title={sound ? t.soundOn : t.soundOff}
-          className="comic-btn grid size-9 place-items-center bg-surface text-base"
-        >
-          <span aria-hidden="true">{sound ? "🔊" : "🔈"}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => goTo(current + 1)}
-          disabled={current === pages.length - 1}
-          aria-label={t.next}
-          className="comic-btn flex h-9 items-center gap-1 bg-yellow px-3 text-sm font-bold text-on-color disabled:pointer-events-none disabled:opacity-40"
-        >
-          <span className="hidden sm:inline">{t.next}</span>
-          <span aria-hidden="true">›</span>
-        </button>
-      </nav>
 
       <p aria-live="polite" className="sr-only">
         {announce}

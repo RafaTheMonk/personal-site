@@ -45,6 +45,7 @@ export function SiteShell({
               Rafael <span className="text-red">Brito</span>
             </span>
           </Link>
+          {book ? null : (
           <nav aria-label={locale === "pt" ? "Principal" : "Main"} className="ml-auto hidden md:block">
             <ul className="flex items-center gap-6 text-sm font-semibold uppercase tracking-wide">
               {nav.map((item) => (
@@ -56,7 +57,8 @@ export function SiteShell({
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-2.5 md:ml-0">
+          )}
+          <div className={`ml-auto flex items-center gap-2.5 ${book ? "" : "md:ml-0"}`}>
             <LocaleSwitch label={t.switchTo} short={t.switchToShort} />
             <ThemeToggle label={t.theme} />
           </div>
