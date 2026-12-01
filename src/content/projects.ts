@@ -190,12 +190,15 @@ export const projects: Project[] = [
       pt: "Confere se o julgado citado numa petição existe, o que ele diz e se serve para o argumento. Feito para pegar alucinação de IA.",
       en: "Checks whether a case cited in a legal brief exists, what it says and whether it fits the argument. Built to catch AI hallucinations.",
     },
-    stack: ["JavaScript", "Python", "Datajud CNJ", "Gemini"],
+    stack: ["JavaScript", "Node.js", "Datajud CNJ", "DJEN", "Gemini"],
     highlights: {
       pt: ["Pipeline em 4 camadas", "Do mais barato ao mais caro"],
       en: ["4-layer pipeline", "Cheapest checks first"],
     },
-    links: { code: "https://github.com/RafaTheMonk/verificador-juridico-ia" },
+    links: {
+      site: "https://verificador-juridico-ia.vercel.app",
+      code: "https://github.com/RafaTheMonk/verificador-juridico-ia",
+    },
     details: {
       problem: {
         pt: "IA generativa já é usada para redigir peças, e um problema documentado é citar julgado que parece real e não existe, ou que existe e não serve para o argumento.",
@@ -204,17 +207,29 @@ export const projects: Project[] = [
       built: {
         pt: [
           "Leitura local do número do processo com conferência do dígito verificador (ISO 7064), sem gastar chamada externa",
-          "Checagem de existência no Datajud do CNJ e no STJ, com plano B quando uma fonte falha",
-          "Extração do conteúdo pelos movimentos, assuntos e grau do processo",
+          "Checagem de existência no Datajud do CNJ, no STJ e no Diário de Justiça Eletrônico Nacional, trocando de fonte quando uma falha ou bloqueia",
+          "Extração do conteúdo pelos movimentos do processo ou pelo texto publicado da decisão, com o resultado e as súmulas aplicadas",
           "Adequação ao argumento por regras ou pelo Gemini em duas passagens",
           "Recomendação final entre manter, corrigir, revisar, substituir ou remover a citação",
         ],
         en: [
           "Local parsing of the case number with check-digit validation (ISO 7064), before any external call",
-          "Existence check against the CNJ Datajud API and the STJ, with a fallback when a source fails",
-          "Content extraction from the case movements, subjects and court level",
+          "Existence check against the CNJ Datajud API, the STJ and the national electronic court gazette, switching sources when one fails or blocks access",
+          "Content extraction from the case movements or from the published text of the decision, with the outcome and the precedents applied",
           "Fit to the argument by rules or by Gemini in two passes",
           "A final recommendation to keep, fix, review, replace or remove the citation",
+        ],
+      },
+      results: {
+        pt: [
+          "Pega número de processo inventado pelo dígito verificador, sem consulta externa",
+          "Aponta UF errada, recurso não conhecido e decisão de 1º grau citada como precedente",
+          "Recurso do STJ só é conferido se teve publicação a partir de dezembro de 2024. Antes disso a resposta é revisar à mão",
+        ],
+        en: [
+          "Catches made-up case numbers through the check digit, with no external call",
+          "Flags a wrong state, an appeal that was not heard and a trial court ruling cited as precedent",
+          "STJ appeals are only checked if they had a publication from December 2024 on. Older ones get a manual review answer",
         ],
       },
     },
