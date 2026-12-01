@@ -191,14 +191,15 @@ body {
 /* ---------- Livro da home: uma página por vez, folha virando ---------- */
 
 .book {
-  perspective: 2400px;
+  perspective: 1800px;
+  perspective-origin: 30% 50%;
 }
 
+/* Moldura da página: é ela que gira. Não rola, para a sombra cobrir a tela toda. */
 .book-page {
   position: absolute;
   inset: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   background-color: var(--bg);
   background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px);
   background-size: 11px 11px;
@@ -209,51 +210,103 @@ body {
   -webkit-backface-visibility: hidden;
 }
 
-.book-page:focus {
+/* Sombra da folha. Só a opacidade anima, que a placa de vídeo faz de graça. */
+.book-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Miolo da página: é ele que rola quando o conteúdo é comprido. */
+.book-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.book-scroll:focus {
   outline: none;
 }
 
+.turn-forward,
+.turn-back {
+  will-change: transform;
+}
+
+/*
+ * A folha só gira até ~100°: passou dos 90° ela já saiu da tela pela lombada,
+ * então girar até 180° era metade do tempo sem nada para ver.
+ */
 .turn-forward {
-  animation: page-turn-forward 760ms cubic-bezier(0.55, 0.06, 0.3, 1) forwards;
+  animation: page-turn-forward 620ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
 
 .turn-back {
-  animation: page-turn-back 760ms cubic-bezier(0.55, 0.06, 0.3, 1) forwards;
+  animation: page-turn-back 620ms cubic-bezier(0.3, 0, 0.2, 1) forwards;
 }
 
-.turn-under {
-  animation: page-under 760ms ease-out forwards;
+.turn-forward::after,
+.turn-back::after {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.45));
+}
+
+.turn-forward::after {
+  animation: shade-in 620ms ease-in forwards;
+}
+
+.turn-back::after {
+  animation: shade-out 620ms ease-out forwards;
+}
+
+.turn-under::after {
+  background: rgb(0 0 0 / 0.3);
+  animation: shade-out 620ms ease-out forwards;
 }
 
 @keyframes page-turn-forward {
   from {
     transform: rotateY(0deg);
-    filter: brightness(1);
   }
   to {
-    transform: rotateY(-180deg);
-    filter: brightness(0.55);
+    transform: rotateY(-100deg);
   }
 }
 
 @keyframes page-turn-back {
   from {
-    transform: rotateY(-180deg);
-    filter: brightness(0.55);
+    transform: rotateY(-100deg);
   }
   to {
     transform: rotateY(0deg);
-    filter: brightness(1);
   }
 }
 
-@keyframes page-under {
+@keyframes shade-in {
   from {
-    filter: brightness(0.7);
+    opacity: 0;
   }
   to {
-    filter: brightness(1);
+    opacity: 1;
   }
+}
+
+@keyframes shade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Faixa de abas rola de lado no celular, sem barra de rolagem aparente. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---------- Tela de entrada com a marca Brito's Software ---------- */
