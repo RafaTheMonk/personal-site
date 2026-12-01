@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Notebook de tela baixa (1366x768 com a barra do navegador dá uns 650 px): a capa aperta. */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 760px));
+
 /*
  * Estilo HQ autoral: papel, tinta, contorno grosso, sombra dura e retícula.
  * O tema escuro é a "edição noir": troca só estas variáveis.
