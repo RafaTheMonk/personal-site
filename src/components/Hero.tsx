@@ -1,13 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { profile } from "@/content/profile";
 import { getUi } from "@/content/ui";
 import { formatSince } from "@/lib/dates";
-import type { Locale } from "@/lib/i18n";
+import { cvPath, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { Burst, SpeedLines } from "./Comic";
-import { GitHubIcon, LinkedInIcon } from "./icons";
+import { FileIcon, GitHubIcon, LinkedInIcon } from "./icons";
 
 /**
  * Capa do livro. No computador tem que caber na tela sem rolar, por isso os
@@ -62,6 +63,12 @@ export function Hero({ locale }: { locale: Locale }) {
               <a href="#contact" className="comic-btn bg-[#fffaf0] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#141414] sm:px-6 sm:py-3 sm:text-sm short:py-2.5">
                 {t.hero.contact}
               </a>
+              <Link
+                href={cvPath(locale)}
+                className="comic-btn inline-flex items-center gap-1.5 bg-[#fffaf0] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#141414] sm:px-5 sm:py-3 sm:text-sm short:py-2.5"
+              >
+                <FileIcon /> {t.hero.cv}
+              </Link>
               <div className="flex items-center gap-3">
                 <a href={site.links.github} aria-label="GitHub" className="comic-btn grid size-10 place-items-center bg-[#fffaf0] text-[#141414] sm:size-11">
                   <GitHubIcon className="size-5" />
