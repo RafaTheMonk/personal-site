@@ -7,8 +7,8 @@ import type { Localized } from "@/lib/i18n";
 export const profile = {
   location: { pt: "Salvador, Bahia", en: "Salvador, Brazil" } satisfies Localized,
   availability: {
-    pt: "Aberto a estágio ou vaga júnior",
-    en: "Open to internship or junior roles",
+    pt: "Aberto a vagas em desenvolvimento, IA e infraestrutura",
+    en: "Open to roles in software development, AI and infrastructure",
   } satisfies Localized,
   role: {
     pt: "Engenharia de software com IA, full stack e infraestrutura",
