@@ -222,6 +222,8 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
                 className="book-scroll"
               >
                 {node}
+                {/* a capa não tem "Próxima": as abas já levam a qualquer página */}
+                {index === 0 ? null : (
                 <div className="book-pager mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 pb-10">
                   {prev >= 0 ? (
                     <button
@@ -244,6 +246,7 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
                     </button>
                   ) : null}
                 </div>
+                )}
               </div>
             </div>
           );

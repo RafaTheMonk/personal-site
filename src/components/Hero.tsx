@@ -8,13 +8,16 @@ import { site } from "@/lib/site";
 import { Burst, SpeedLines } from "./Comic";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
-/** Topo do site como capa de revista em quadrinhos. */
+/**
+ * Capa do livro. No computador tem que caber na tela sem rolar, por isso os
+ * tamanhos acompanham a altura (vh) e os cartões "Agora" somem em tela baixa.
+ */
 export function Hero({ locale }: { locale: Locale }) {
   const t = getUi(locale);
 
   return (
-    <section className="px-5 pb-8 pt-8 md:pt-12">
-      <div className="panel relative mx-auto max-w-6xl overflow-hidden">
+    <section className="mx-auto flex max-w-6xl flex-col px-3 py-3 sm:px-5 md:h-full md:py-[2.2vh]">
+      <div className="panel relative w-full overflow-hidden md:min-h-0 md:flex-1">
         {/* faixa de cima da capa */}
         <div className="flex items-center justify-between gap-4 border-b-[3px] border-line bg-red px-4 py-2 text-[#fffaf0] md:px-6">
           <span className="comic-title text-lg md:text-xl">Brito&apos;s Software</span>
@@ -23,7 +26,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </a>
         </div>
 
-        <div className="relative grid gap-8 bg-yellow halftone px-5 pb-10 pt-8 text-on-color md:grid-cols-[1.15fr_0.85fr] md:px-10 md:pb-12 md:pt-10">
+        <div className="relative grid h-full content-center gap-3 bg-yellow halftone px-4 py-4 text-on-color sm:gap-6 sm:px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-8 md:px-10 md:py-[3vh]">
           <div className="relative z-10 min-w-0">
             <p className="inline-flex items-center gap-2 rounded-full border-[2.5px] border-[#141414] bg-[#fffaf0] px-3 py-1 font-mono text-xs font-bold">
               <span className="relative flex size-2">
@@ -33,28 +36,28 @@ export function Hero({ locale }: { locale: Locale }) {
               {profile.availability[locale]} · {profile.location[locale]}
             </p>
 
-            <h1 className="comic-title mt-5 text-[4.2rem] text-[#141414] [text-shadow:4px_4px_0_#fffaf0,7px_7px_0_#141414] sm:text-[6rem] md:text-[7.2rem]">
+            <h1 className="comic-title mt-3 text-[3rem] text-[#141414] [text-shadow:4px_4px_0_#fffaf0,7px_7px_0_#141414] sm:text-[5rem] md:mt-[2vh] md:text-[clamp(3.5rem,10.5vh,7rem)]">
               {site.name}
             </h1>
-            <p className="mt-3 max-w-xl text-lg font-bold uppercase tracking-wide md:text-xl">{profile.role[locale]}</p>
+            <p className="mt-2 max-w-xl text-sm font-bold uppercase sm:text-base tracking-wide md:mt-[1vh] md:text-[clamp(1rem,2.3vh,1.25rem)]">{profile.role[locale]}</p>
 
-            <div className="balloon mt-8 max-w-xl px-6 py-5 text-[1.05rem] leading-relaxed">
-              <p className="comic-title mb-1 text-2xl text-red">{t.comic.hello}</p>
+            <div className="balloon mt-4 max-w-xl px-4 py-3 text-[0.9rem] leading-snug sm:mt-6 sm:px-5 sm:py-4 sm:text-[0.98rem] sm:leading-relaxed md:mt-[2.6vh] md:px-6 md:py-[1.8vh] md:text-[clamp(0.95rem,2vh,1.05rem)]">
+              <p className="comic-title mb-1 text-xl text-red md:text-2xl">{t.comic.hello}</p>
               <p>{profile.intro[locale]}</p>
             </div>
 
-            <div className="mt-12 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="comic-btn bg-[#141414] px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#fffaf0]">
+            <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-[4.2vh]">
+              <a href="#projects" className="comic-btn bg-[#141414] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#fffaf0] sm:px-6 sm:py-3 sm:text-sm">
                 {t.hero.projects}
               </a>
-              <a href="#contact" className="comic-btn bg-[#fffaf0] px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#141414]">
+              <a href="#contact" className="comic-btn bg-[#fffaf0] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#141414] sm:px-6 sm:py-3 sm:text-sm">
                 {t.hero.contact}
               </a>
               <div className="flex items-center gap-3">
-                <a href={site.links.github} aria-label="GitHub" className="comic-btn grid size-11 place-items-center bg-[#fffaf0] text-[#141414]">
+                <a href={site.links.github} aria-label="GitHub" className="comic-btn grid size-10 place-items-center bg-[#fffaf0] text-[#141414] sm:size-11">
                   <GitHubIcon className="size-5" />
                 </a>
-                <a href={site.links.linkedin} aria-label="LinkedIn" className="comic-btn grid size-11 place-items-center bg-[#fffaf0] text-[#141414]">
+                <a href={site.links.linkedin} aria-label="LinkedIn" className="comic-btn grid size-10 place-items-center bg-[#fffaf0] text-[#141414] sm:size-11">
                   <LinkedInIcon className="size-5" />
                 </a>
               </div>
@@ -70,24 +73,24 @@ export function Hero({ locale }: { locale: Locale }) {
                 width={320}
                 height={320}
                 priority
-                className="size-44 object-cover sm:size-56 md:size-72"
+                className="size-24 object-cover sm:size-44 md:size-[clamp(9rem,31vh,18rem)]"
               />
             </div>
-            <Burst className="absolute -right-1 top-0 size-24 text-base md:right-2 md:size-32 md:text-xl" tone="red">
+            <Burst className="absolute right-[10%] -top-1 size-12 text-xs sm:-right-1 sm:top-0 sm:size-20 sm:text-sm md:right-2 md:size-[clamp(5.5rem,13vh,8rem)] md:text-lg" tone="red">
               {locale === "pt" ? "IA!" : "AI!"}
             </Burst>
           </div>
         </div>
       </div>
 
-      {/* os três "agora" como uma tira de quadrinhos */}
-      <ul className="mx-auto mt-8 grid max-w-6xl gap-4 sm:grid-cols-3">
+      {/* os três "agora" como uma tira; somem em tela baixa e no celular (estão em Experiência) */}
+      <ul className="mt-[2.2vh] hidden w-full shrink-0 gap-4 md:grid md:grid-cols-3 [@media(max-height:820px)]:hidden">
         {profile.now.map((item, index) => (
-          <li key={item.org} className={`panel-sm p-4 ${index === 1 ? "sm:-rotate-1" : "sm:rotate-1"}`}>
+          <li key={item.org} className={`panel-sm px-4 py-3 ${index === 1 ? "-rotate-1" : "rotate-1"}`}>
             <p className="caption text-sm">
               {t.now} · {item.org}
             </p>
-            <p className="mt-3 text-lg font-bold">{item.role[locale]}</p>
+            <p className="mt-2 font-bold">{item.role[locale]}</p>
             <p className="mt-1 text-sm text-muted">{item.detail[locale]}</p>
           </li>
         ))}
