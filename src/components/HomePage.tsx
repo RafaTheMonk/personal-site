@@ -10,6 +10,7 @@ import { type Locale, projectsPath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { Book } from "./Book";
+import { AiPractice, SkillsProof } from "./Proof";
 import { ContactForm } from "./ContactForm";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
@@ -38,10 +39,16 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Hero key="cover" locale={locale} />,
 
       <Section key="about" id="about" title={t.about}>
-        <div className="panel max-w-3xl space-y-5 p-6 text-lg leading-relaxed md:p-8">
-          {profile.about[locale].map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="grid gap-12">
+          <div className="panel max-w-3xl space-y-5 p-6 text-lg leading-relaxed md:p-8">
+            {profile.about[locale].map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <SkillsProof locale={locale} />
+          <div className="max-w-3xl">
+            <AiPractice locale={locale} />
+          </div>
         </div>
       </Section>,
 
@@ -153,7 +160,21 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="panel-sm space-y-6 p-6">
             <div>
               <h3 className="comic-title mb-2 text-xl">{t.education.certificates}</h3>
-              <TagList items={certificates} />
+              <ul className="flex flex-wrap gap-2">
+                {certificates.map((cert) => (
+                  <li key={cert.href}>
+                    <a
+                      href={cert.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="comic-btn inline-flex items-center gap-1 bg-surface px-3 py-1 text-xs font-bold"
+                    >
+                      {cert.name}
+                      <ArrowUpRightIcon />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <h3 className="comic-title mb-2 text-xl">{t.education.communities}</h3>

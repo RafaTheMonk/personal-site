@@ -79,11 +79,12 @@ export const education: { school: string; course: Localized; start: string; end:
   },
 ];
 
-export const certificates: string[] = [
-  "Fortinet NSE 1",
-  "Cisco Ethical Hacker",
-  "Cisco Introduction to Cybersecurity",
-  "HackerRank SQL (Advanced)",
+/** Certificados com o link onde qualquer pessoa confere. */
+export const certificates: { name: string; href: string }[] = [
+  { name: "Fortinet NSE 1", href: "https://www.credly.com/badges/ea0fcb1d-e5b3-4553-822d-4093becabce5/public_url" },
+  { name: "Cisco Ethical Hacker", href: "https://www.credly.com/badges/30b07cfa-d914-44d7-a6dc-d0152088c4bc/public_url" },
+  { name: "Cisco Introduction to Cybersecurity", href: "https://www.credly.com/badges/5e67f4a8-8a4b-44de-bdd3-92512ecbf920/public_url" },
+  { name: "HackerRank SQL (Advanced)", href: "https://www.hackerrank.com/certificates/7886be8fad35" },
 ];
 
 export const communities: { name: string; role: Localized }[] = [

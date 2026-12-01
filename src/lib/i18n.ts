@@ -19,6 +19,15 @@ export function projectPath(locale: Locale, slug: string): string {
   return `${projectsPath(locale)}/${slug}`;
 }
 
+/**
+ * Link interno no idioma certo: "#pagina" fica igual (é do livro da home),
+ * "/caminho" ganha /en na versão em inglês e link externo não muda.
+ */
+export function localizeHref(locale: Locale, href: string): string {
+  if (!href.startsWith("/") || locale === "pt") return href;
+  return href === "/" ? "/en" : `/en${href}`;
+}
+
 /** Idioma de uma rota, pelo prefixo /en. */
 export function localeFromPath(pathname: string): Locale {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pt";

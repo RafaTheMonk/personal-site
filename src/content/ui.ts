@@ -28,6 +28,7 @@ const ui = {
     },
     experience: { title: "Experiência" },
     awards: { title: "Prêmios" },
+    proof: { title: "Competências", where: "Onde dá para conferir" },
     writing: { title: "Artigos", note: "" },
     education: { title: "Formação", certificates: "Certificados", communities: "Comunidades", languages: "Idiomas" },
     contact: {
@@ -92,6 +93,7 @@ const ui = {
     },
     experience: { title: "Experience" },
     awards: { title: "Awards" },
+    proof: { title: "Skills", where: "Where to check" },
     writing: {
       title: "Articles",
       note: "Articles are in Portuguese.",

@@ -67,3 +67,24 @@ describe("datas", () => {
     for (const job of experience) expect(job.points.en).toHaveLength(job.points.pt.length);
   });
 });
+
+describe("competências com prova", () => {
+  it("todo link interno aponta para uma página que existe", async () => {
+    const { skillAreas } = await import("@/content/skills");
+    const { bookPages } = await import("@/lib/book");
+    const slugs = projectsWithPage().map((project) => project.slug);
+    for (const item of skillAreas.flatMap((area) => area.evidence)) {
+      if (item.href.startsWith("#")) expect(bookPages).toContain(item.href.slice(1));
+      else if (item.href.startsWith("/projects/")) expect(slugs).toContain(item.href.replace("/projects/", ""));
+      else expect(item.href).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("cada área tem as mesmas competências nas duas línguas e pelo menos uma prova", async () => {
+    const { skillAreas } = await import("@/content/skills");
+    for (const area of skillAreas) {
+      expect(area.skills.en).toHaveLength(area.skills.pt.length);
+      expect(area.evidence.length).toBeGreaterThan(0);
+    }
+  });
+});
