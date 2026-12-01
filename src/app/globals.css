@@ -322,6 +322,11 @@ body {
   display: none;
 }
 
+/* Linhas atrás da foto da capa: giram bem devagar, quase parando. */
+.cover-lines {
+  animation: intro-spin 120s linear infinite;
+}
+
 /* ---------- Tela de entrada com a marca Brito's Software ---------- */
 
 #intro {

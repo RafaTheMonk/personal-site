@@ -2,6 +2,8 @@
 
 import { useRef } from "react";
 
+import { pageIndexFromHash } from "@/lib/book";
+import { coverEntrance } from "@/lib/cover-motion";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { duration, ease, introHoldMs, seconds } from "@/lib/motion";
 
@@ -24,7 +26,8 @@ function finishIntro() {
 
 /**
  * Saída da tela de entrada: o letreiro some, o fundo amarelo se desfaz e o
- * emblema voa girando até o logo do topo, que pousa com um tranquinho.
+ * emblema voa girando até o logo do topo, que pousa com um tranquinho. Se a
+ * página aberta é a capa, ela se monta quadro a quadro por baixo do fundo.
  */
 function exitTimeline(intro: HTMLElement, logo: SVGSVGElement | null) {
   const emblem = intro.querySelector<SVGSVGElement>("[data-intro-emblem]");
@@ -47,6 +50,10 @@ function exitTimeline(intro: HTMLElement, logo: SVGSVGElement | null) {
     { autoAlpha: 0, duration: seconds.base, ease: ease.out },
     seconds.fast * 0.6,
   );
+
+  // a capa começa a se montar enquanto o fundo amarelo ainda está saindo
+  const cover = document.querySelector('[data-page="cover"]');
+  if (cover && pageIndexFromHash(window.location.hash) === 0) tl.add(coverEntrance(cover), 0.3);
 
   const to = logo?.getBoundingClientRect();
   if (!emblem || !logo || !to || to.width === 0) {
