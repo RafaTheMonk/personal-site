@@ -33,6 +33,11 @@ export const awards: { title: Localized; by: string; date: string; note: Localiz
 /** Artigos no LinkedIn. Todos em português. */
 export const writing: { title: string; url: string; topic: Localized }[] = [
   {
+    title: "Janela de contexto e autocompact: o que muda quando o Claude Code passa a compactar em 400k tokens",
+    url: "https://www.linkedin.com/pulse/janela-de-contexto-e-autocompact-o-que-muda-quando-claude-brito-nwwyf/",
+    topic: { pt: "Agentes de IA", en: "AI agents" },
+  },
+  {
     title: "O raciocínio brilhante sobre a premissa errada: como modelos de IA chegam a conclusões falsas",
     url: "https://www.linkedin.com/pulse/o-racioc%C3%ADnio-brilhante-sobre-premissa-errada-como-modelos-brito-jv8of/",
     topic: { pt: "IA", en: "AI" },
