@@ -16,8 +16,8 @@ export const profile = {
     en: "Software engineering with AI, full stack and infrastructure",
   } satisfies Localized,
   intro: {
-    pt: "Faço estágio no Núcleo de Inteligência Artificial do TCU, onde construo software com agentes de IA. Também cuido da infraestrutura de TI da Cassi Turismo e dou aula de dados e IA no SENAI Bahia.",
-    en: "I'm an intern at the Artificial Intelligence Unit of TCU, Brazil's Federal Court of Accounts, where I build software with AI agents. I also run the IT infrastructure at Cassi Turismo and teach data and AI at SENAI Bahia.",
+    pt: "Faço estágio no Núcleo de Inteligência Artificial do TCU, onde construo software com agentes de IA. Também cuido da infraestrutura de TI da Cassi Turismo e dou aula de back-end, banco de dados e IA no SENAI Bahia.",
+    en: "I'm an intern at the Artificial Intelligence Unit of TCU, Brazil's Federal Court of Accounts, where I build software with AI agents. I also run the IT infrastructure at Cassi Turismo and teach back-end development, databases and AI at SENAI Bahia.",
   } satisfies Localized,
   about: {
     pt: [
@@ -47,7 +47,7 @@ export const profile = {
       org: "SENAI Bahia",
       start: "2026-06",
       role: { pt: "Professor", en: "Instructor" },
-      detail: { pt: "Dados, IA e banco de dados", en: "Data, AI and databases" },
+      detail: { pt: "Back-end com Node.js, banco de dados e IA", en: "Back-end with Node.js, databases and AI" },
     },
   ] satisfies { org: string; start: string; role: Localized; detail: Localized }[],
 };

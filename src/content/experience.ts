@@ -52,22 +52,24 @@ export const experience: Experience[] = [
   },
   {
     org: { pt: "SENAI Bahia", en: "SENAI Bahia" },
-    role: { pt: "Professor de Dados, IA e Banco de Dados", en: "Instructor, Data, AI and Databases" },
+    role: { pt: "Professor de Back-End, Banco de Dados e IA", en: "Instructor, Back-End Development, Databases and AI" },
     start: "2026-06",
     place: { pt: "Salvador, presencial", en: "Salvador, on site" },
     points: {
       pt: [
-        "Dou Fundamentos de Dados e IA e Banco de Dados em cursos técnicos e de qualificação",
+        "Dou Codificação para Back-End e Banco de Dados no Programador Full Stack, e Fundamentos de Dados e IA em cursos técnicos e de qualificação",
+        "Back-end com JavaScript e Node.js: API com Express e PostgreSQL, camadas, login e autorização, testes e publicação em servidor Linux",
         "Modelagem, SQL, procedures e triggers, aprendizado de máquina e visualização de dados com Python",
         "Preparo o material das aulas, com animações interativas e jogos que rodam no laboratório",
       ],
       en: [
-        "I teach Data and AI Fundamentals and Databases in technical and vocational programs",
+        "I teach Back-End Development and Databases in the Full Stack Developer program, and Data and AI Fundamentals in technical and vocational programs",
+        "Back-end with JavaScript and Node.js: APIs with Express and PostgreSQL, layers, login and authorization, testing and deployment on a Linux server",
         "Modeling, SQL, procedures and triggers, machine learning and data visualization with Python",
         "I build the class materials myself, including interactive animations and games for the lab",
       ],
     },
-    stack: ["Python", "SQL", "scikit-learn"],
+    stack: ["Node.js", "Express", "PostgreSQL", "Python", "SQL"],
   },
   {
     org: { pt: "REA_L Innovation", en: "REA_L Innovation" },
