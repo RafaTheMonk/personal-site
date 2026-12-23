@@ -1,14 +1,45 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
 import { experience } from "@/content/experience";
-import { awards, education } from "@/content/more";
+import { awards, education, writing } from "@/content/more";
 import { projects, projectsWithPage } from "@/content/projects";
+import { articleText, readingMinutes } from "@/lib/articles";
 import { formatMonth } from "@/lib/dates";
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+describe("artigos", () => {
+  it("têm um texto cada, e nenhum texto fica fora da lista", () => {
+    const files = readdirSync(join(process.cwd(), "src/content/articles")).sort();
+    expect(files).toEqual(writing.map((article) => `${article.slug}.md`).sort());
+  });
+
+  it("têm endereço, data e link válidos", () => {
+    for (const article of writing) {
+      expect(article.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(article.date).toMatch(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
+      expect(article.url).toMatch(/^https:\/\/www\.linkedin\.com\/pulse\//);
+      expect(article.description.length, article.slug).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("aparecem do mais novo para o mais antigo", () => {
+    const dates = writing.map((article) => article.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it("não repetem o título no texto e fecham todo bloco de código", () => {
+    for (const { slug } of writing) {
+      const text = articleText(slug);
+      expect((text.match(/^```/gm) ?? []).length % 2, slug).toBe(0);
+      expect(text.replace(/^```[\s\S]*?^```/gm, ""), slug).not.toMatch(/^# /m);
+      expect(readingMinutes(text), slug).toBeGreaterThan(0);
+    }
+  });
+});
 
 describe("projetos", () => {
   it("têm slug único e só com letras minúsculas, números e hífen", () => {

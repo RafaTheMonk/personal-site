@@ -18,6 +18,11 @@ export function formatMonth(value: string, locale: Locale): string {
   return `${MONTHS[locale][index]} ${year}`;
 }
 
+/** "2026-12-03" vira "3 dez 2026" ou "3 Dec 2026". */
+export function formatDay(value: string, locale: Locale): string {
+  return `${Number(value.slice(8))} ${formatMonth(value.slice(0, 7), locale)}`;
+}
+
 const SINCE: Record<Locale, string> = { pt: "desde", en: "since" };
 
 /** "desde mai 2026" ou "since May 2026". */

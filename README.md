@@ -13,7 +13,8 @@ Todo o texto do site fica em `src/content`, com português e inglês lado a lado
 | `profile.ts` | topo do site, apresentação e os cards de "Agora" |
 | `projects.ts` | projetos. Com `featured: true` aparece na home; com `details` ganha página própria em `/projects/<slug>` |
 | `experience.ts` | experiências, com datas no formato `AAAA-MM` (sem `end` aparece como atual) |
-| `more.ts` | prêmios, artigos, formação, certificados, comunidades e idiomas |
+| `more.ts` | prêmios, lista de artigos, formação, certificados, comunidades e idiomas |
+| `articles/<slug>.md` | texto de cada artigo, em Markdown, com o mesmo `slug` da lista em `more.ts` |
 | `ui.ts` | textos da interface (botões, títulos, mensagens do formulário) |
 
 Imagens de projeto vão em `public/projects`, de preferência em `.webp` com até 1600 px de largura.

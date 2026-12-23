@@ -30,40 +30,82 @@ export const awards: { title: Localized; by: string; date: string; note: Localiz
   },
 ];
 
-/** Artigos no LinkedIn. Todos em português. */
-export const writing: { title: string; url: string; topic: Localized }[] = [
+/**
+ * Artigos, todos em português. O texto fica em articles/<slug>.md e abre em
+ * /articles/<slug>. `url` é a publicação original, no LinkedIn.
+ */
+export type Article = {
+  slug: string;
+  title: string;
+  /** Uma frase, para a busca do Google e para quem recebe o link. */
+  description: string;
+  /** Dia da publicação no LinkedIn: "2026-12-03". */
+  date: string;
+  url: string;
+  topic: Localized;
+};
+
+export const writing: Article[] = [
   {
+    slug: "janela-de-contexto-e-autocompact",
     title: "Janela de contexto e autocompact: o que muda quando o Claude Code passa a compactar em 400k tokens",
+    description:
+      "O que é a janela de contexto, por que encher ela até o fim piora a resposta e quando vale trocar os 400k pelo 1M.",
+    date: "2026-12-03",
     url: "https://www.linkedin.com/pulse/janela-de-contexto-e-autocompact-o-que-muda-quando-claude-brito-nwwyf/",
     topic: { pt: "Agentes de IA", en: "AI agents" },
   },
   {
+    slug: "raciocinio-brilhante-premissa-errada",
     title: "O raciocínio brilhante sobre a premissa errada: como modelos de IA chegam a conclusões falsas",
+    description:
+      "Por que modelos de linguagem raciocinam bem a partir de um ponto de partida errado, o que a pesquisa mostra e como reduzir o risco.",
+    date: "2026-11-28",
     url: "https://www.linkedin.com/pulse/o-racioc%C3%ADnio-brilhante-sobre-premissa-errada-como-modelos-brito-jv8of/",
     topic: { pt: "IA", en: "AI" },
   },
   {
-    title: "Como um CLAUDE.md inchado degrada a performance do agente, e o padrão simples que resolve",
-    url: "https://www.linkedin.com/pulse/como-um-claudemd-inchado-degrada-performance-do-agente-rafael-brito-lz89f/",
-    topic: { pt: "Agentes de IA", en: "AI agents" },
-  },
-  {
+    slug: "tutor-de-matematica-com-ia",
     title: "Tutor de matemática com IA: como economizar?",
+    description:
+      "Montei um tutor de álgebra linear e medi se um modelo mais barato corrige os meus erros tão bem quanto o mais caro.",
+    date: "2026-11-05",
     url: "https://www.linkedin.com/pulse/tutor-de-matem%C3%A1tica-com-ia-como-economizar-rafael-brito-bltjf/",
     topic: { pt: "IA", en: "AI" },
   },
   {
+    slug: "ruidos-no-sonarqube",
     title: "O problema dos ruídos no SonarQube",
+    description:
+      "Auditei 100 achados do SonarQube um por um. Quatro valeram, e o resto quase escondeu o melhor deles.",
+    date: "2026-09-06",
     url: "https://www.linkedin.com/pulse/o-problema-dos-ru%C3%ADdos-sonarqube-rafael-brito-ler3f/",
     topic: { pt: "Qualidade de código", en: "Code quality" },
   },
   {
+    slug: "senha-sudo-pam-faillock",
     title: "O bug da senha sudo que não é bug: entenda o pam_faillock",
+    description:
+      "Por que o sudo diz que a senha está errada mesmo estando certa, e como destravar sem reiniciar.",
+    date: "2026-07-08",
     url: "https://www.linkedin.com/pulse/o-bug-da-senha-sudo-que-n%C3%A3o-%C3%A9-entenda-pamfaillock-rafael-brito-oebvf/",
     topic: { pt: "Linux", en: "Linux" },
   },
   {
+    slug: "claude-md-inchado",
+    title: "Como um CLAUDE.md inchado degrada a performance do agente, e o padrão simples que resolve",
+    description:
+      "Meu arquivo de contexto chegou a 53 KB. O que isso custa em toda sessão e como cortei pela metade sem perder informação.",
+    date: "2026-06-03",
+    url: "https://www.linkedin.com/pulse/como-um-claudemd-inchado-degrada-performance-do-agente-rafael-brito-lz89f/",
+    topic: { pt: "Agentes de IA", en: "AI agents" },
+  },
+  {
+    slug: "vps-com-docker",
     title: "Do zero ao servidor na nuvem: como configurei minha VPS com Docker",
+    description:
+      "Como tirei um bot da minha máquina e coloquei numa VPS com Docker e cronjob, com os erros do caminho.",
+    date: "2026-03-21",
     url: "https://www.linkedin.com/pulse/do-zero-ao-servidor-na-nuvem-como-configurei-minha-vps-rafael-brito-hm0hf/",
     topic: { pt: "Infraestrutura", en: "Infrastructure" },
   },

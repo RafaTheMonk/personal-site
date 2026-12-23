@@ -15,6 +15,10 @@ export function projectsPath(locale: Locale): string {
   return locale === "pt" ? "/projects" : "/en/projects";
 }
 
+export function articlePath(locale: Locale, slug: string): string {
+  return locale === "pt" ? `/articles/${slug}` : `/en/articles/${slug}`;
+}
+
 /** Currículo numa página só, para ler rápido ou imprimir. */
 export function cvPath(locale: Locale): string {
   return locale === "pt" ? "/cv" : "/en/cv";

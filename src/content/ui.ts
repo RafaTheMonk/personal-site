@@ -30,7 +30,13 @@ const ui = {
     experience: { title: "Experiência" },
     awards: { title: "Prêmios" },
     proof: { title: "Competências", where: "Onde dá para conferir" },
-    writing: { title: "Artigos", note: "" },
+    writing: {
+      title: "Artigos",
+      note: "",
+      back: "Voltar para os artigos",
+      minutes: "min de leitura",
+      original: "Ver no LinkedIn",
+    },
     education: { title: "Formação", certificates: "Certificados", communities: "Comunidades", languages: "Idiomas" },
     contact: {
       title: "Contato",
@@ -116,6 +122,9 @@ const ui = {
     writing: {
       title: "Articles",
       note: "Articles are in Portuguese.",
+      back: "Back to articles",
+      minutes: "min read",
+      original: "See on LinkedIn",
     },
     education: { title: "Education", certificates: "Certificates", communities: "Communities", languages: "Languages" },
     contact: {

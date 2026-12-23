@@ -5,8 +5,8 @@ import { awards, certificates, communities, education, languages, writing } from
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { getUi } from "@/content/ui";
-import { formatMonth, formatPeriod } from "@/lib/dates";
-import { cvPath, type Locale, projectsPath } from "@/lib/i18n";
+import { formatDay, formatMonth, formatPeriod } from "@/lib/dates";
+import { articlePath, cvPath, type Locale, projectsPath } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 import { Book } from "./Book";
@@ -129,19 +129,17 @@ export function HomePage({ locale }: { locale: Locale }) {
         {t.writing.note ? <p className="-mt-2 mb-6 text-sm font-semibold text-muted">{t.writing.note}</p> : null}
         <ul className="panel divide-y-[2.5px] divide-line overflow-hidden">
           {writing.map((article) => (
-            <li key={article.url}>
-              <a
-                href={article.url}
-                target="_blank"
-                rel="noreferrer"
+            <li key={article.slug}>
+              <Link
+                href={articlePath(locale, article.slug)}
                 className="group grid gap-1 px-5 py-4 transition-colors hover:bg-yellow hover:text-on-color sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:gap-6"
               >
                 <span className="font-mono text-xs font-bold uppercase text-red group-hover:text-on-color">
                   {article.topic[locale]}
                 </span>
                 <span className="font-semibold">{article.title}</span>
-                <ArrowUpRightIcon className="hidden size-4 sm:block" />
-              </a>
+                <span className="font-mono text-xs text-muted group-hover:text-on-color">{formatDay(article.date, locale)}</span>
+              </Link>
             </li>
           ))}
         </ul>
