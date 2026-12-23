@@ -7,8 +7,10 @@ import { getUi } from "@/content/ui";
 import { articleText, readingMinutes } from "@/lib/articles";
 import { formatDay } from "@/lib/dates";
 import { homePath, type Locale } from "@/lib/i18n";
+import { articleStructuredData } from "@/lib/structured-data";
 
 import { ArrowLeftIcon, LinkedInIcon } from "./icons";
+import { JsonLd } from "./JsonLd";
 
 export function ArticlePage({ article, locale }: { article: Article; locale: Locale }) {
   const t = getUi(locale).writing;
@@ -16,6 +18,7 @@ export function ArticlePage({ article, locale }: { article: Article; locale: Loc
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-10 md:py-14">
+      <JsonLd data={articleStructuredData(article)} />
       {/* volta para a página de artigos do livro da home */}
       <Link href={`${homePath(locale)}#writing`} className="comic-btn inline-flex items-center gap-2 bg-surface px-4 py-2 text-sm font-bold">
         <ArrowLeftIcon /> {t.back}
