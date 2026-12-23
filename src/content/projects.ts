@@ -12,6 +12,8 @@ export type Project = {
   highlights?: Localized<string[]>;
   /** Imagem em public/projects. */
   image?: { src: string; alt: Localized };
+  /** Vídeo curto em public/projects, sem som. Na página, entra no lugar da imagem, que vira a capa dele. */
+  video?: { src: string; caption: Localized };
   links?: { site?: string; code?: string; article?: string };
   /** Aparece na home. Os outros ficam só em /projects. */
   featured?: boolean;
@@ -46,6 +48,13 @@ export const projects: Project[] = [
       alt: {
         pt: "Painel do LENS com dados de demonstração",
         en: "LENS dashboard with demo data",
+      },
+    },
+    video: {
+      src: "/projects/lens-demo.mp4",
+      caption: {
+        pt: "Painel, projetos, funil, agenda e membros. Pessoas e empresas são fictícias.",
+        en: "Dashboard, projects, pipeline, calendar and members. People and companies are fictional. Interface in Portuguese.",
       },
     },
     details: {

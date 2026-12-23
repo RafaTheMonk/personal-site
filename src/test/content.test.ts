@@ -24,6 +24,22 @@ describe("projetos", () => {
     }
   });
 
+  it("apontam para vídeos que existem em public/", () => {
+    for (const project of projects) {
+      if (!project.video) continue;
+      expect(existsSync(join(process.cwd(), "public", project.video.src)), project.video.src).toBe(true);
+    }
+  });
+
+  it("em destaque são quatro, todos com imagem e página própria", () => {
+    const featured = projects.filter((project) => project.featured);
+    expect(featured).toHaveLength(4);
+    for (const project of featured) {
+      expect(project.image, project.slug).toBeDefined();
+      expect(project.details, project.slug).toBeDefined();
+    }
+  });
+
   it("usam só links https", () => {
     for (const project of projects) {
       for (const url of Object.values(project.links ?? {})) expect(url).toMatch(/^https:\/\//);

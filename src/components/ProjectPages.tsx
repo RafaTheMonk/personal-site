@@ -75,7 +75,24 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
             <ProjectLinks project={project} locale={locale} />
           </div>
         </div>
-        {project.image ? (
+        {project.video ? (
+          <figure className="border-t-[3px] border-line">
+            {/* sem som e sem tocar sozinho: quem quiser ver aperta o play */}
+            <video
+              src={project.video.src}
+              poster={project.image?.src}
+              controls
+              muted
+              playsInline
+              preload="none"
+              aria-label={project.video.caption[locale]}
+              className="block aspect-video w-full bg-black object-cover object-top"
+            />
+            <figcaption className="border-t-[3px] border-line px-6 py-3 text-sm font-semibold md:px-10">
+              {project.video.caption[locale]}
+            </figcaption>
+          </figure>
+        ) : project.image ? (
           <div className="relative aspect-[16/9] border-t-[3px] border-line">
             <Image
               src={project.image.src}
