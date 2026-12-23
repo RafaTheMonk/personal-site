@@ -225,6 +225,13 @@ export const projects: Project[] = [
       pt: ["Linguagem simples", "Texto, áudio e imagem", "Atende 24 horas"],
       en: ["Plain language", "Text, audio and images", "Available 24/7"],
     },
+    image: {
+      src: "/projects/justina-ai.webp",
+      alt: {
+        pt: "Fluxo do Justina AI: a mensagem do WhatsApp vira texto, passa pelo agente com Gemini e volta como resposta",
+        en: "Justina AI flow: the WhatsApp message becomes text, goes through the Gemini agent and returns as a reply",
+      },
+    },
     links: { code: "https://github.com/RafaTheMonk/HackatonTJBA" },
     details: {
       problem: {
@@ -265,6 +272,13 @@ export const projects: Project[] = [
     highlights: {
       pt: ["Pipeline em 4 camadas", "Do mais barato ao mais caro"],
       en: ["4-layer pipeline", "Cheapest checks first"],
+    },
+    image: {
+      src: "/projects/verificador-juridico-ia.webp",
+      alt: {
+        pt: "Verificador recomendando remover um número de processo inventado",
+        en: "The checker recommending the removal of a made-up case number",
+      },
     },
     links: {
       site: "https://verificador-juridico-ia.vercel.app",
