@@ -418,6 +418,20 @@ body {
   }
 }
 
+/* Aberto direto num #hash: mostra a página certa já na primeira pintura. */
+[data-open] .book-page {
+  visibility: hidden !important;
+}
+[data-open="about"] [data-page="about"],
+[data-open="projects"] [data-page="projects"],
+[data-open="experience"] [data-page="experience"],
+[data-open="awards"] [data-page="awards"],
+[data-open="writing"] [data-page="writing"],
+[data-open="education"] [data-page="education"],
+[data-open="contact"] [data-page="contact"] {
+  visibility: visible !important;
+}
+
 /* Miolo da página: é ele que rola quando o conteúdo é comprido. */
 .book-scroll {
   height: 100%;

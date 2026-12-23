@@ -122,9 +122,7 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
     });
     [flapRef.current, underRef.current, castRef.current].forEach((el) => el && (el.style.visibility = "hidden"));
     pageRefs.current.forEach((el) => el && (el.style.clipPath = ""));
-    setTurn(null);
     if (turning && done) {
-      setCurrent(turning.to);
       scrollRefs.current[turning.to]?.focus({ preventScroll: true });
     }
   }, []);
@@ -218,11 +216,18 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
 
   useEffect(() => () => void tween.current?.kill(), []);
 
-  // Abre na página do #hash e acompanha o voltar do navegador e os links.
+  // Abre na página do #hash antes da primeira pintura, para a capa não piscar.
+  // Até aqui quem escolhe a página é o data-open do <head> (layout.tsx).
+  useLayoutEffect(() => {
+    const start = pageIndexFromHash(window.location.hash);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- o hash só existe no navegador
+    if (start !== 0) goTo(start, { push: false, animate: false, withSound: false });
+    delete document.documentElement.dataset.open;
+  }, [goTo]);
+
+  // Acompanha o voltar do navegador e os links.
   useEffect(() => {
     const sync = () => goTo(pageIndexFromHash(window.location.hash), { push: false });
-    const start = pageIndexFromHash(window.location.hash);
-    if (start !== 0) goTo(start, { push: false, animate: false, withSound: false });
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     return () => {

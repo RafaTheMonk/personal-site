@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Bangers, Geist, Geist_Mono } from "next/font/google";
 
+import { bookPages } from "@/lib/book";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -13,7 +14,8 @@ const comic = Bangers({ weight: "400", subsets: ["latin", "latin-ext"], variable
 
 // Roda antes da pintura: escolhe o tema sem piscar e decide se a tela de
 // entrada toca (só na home, uma vez por sessão, nunca com movimento reduzido).
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="dark"}try{var p=location.pathname.replace(/\\/$/,"")||"/";if((p==="/"||p==="/en")&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="play";sessionStorage.setItem("intro","1")}}catch(e){}})()`;
+// Com #hash na home, marca a página que o livro mostra antes de o React chegar.
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="dark"}try{var p=location.pathname.replace(/\\/$/,"")||"/";if((p==="/"||p==="/en")&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="play";sessionStorage.setItem("intro","1")}if(p==="/"||p==="/en"){var h=location.hash.slice(1);if(${JSON.stringify(bookPages.slice(1))}.indexOf(h)>=0)d.dataset.open=h}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
