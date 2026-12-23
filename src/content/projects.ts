@@ -17,6 +17,8 @@ export type Project = {
   links?: { site?: string; code?: string; article?: string };
   /** Aparece na home. Os outros ficam só em /projects. */
   featured?: boolean;
+  /** Fora dos destaques da home, mas ainda no currículo. */
+  cv?: boolean;
   /** Sem detalhes, o projeto não ganha página própria e o card leva ao link. */
   details?: {
     problem: Localized;
@@ -353,7 +355,7 @@ export const projects: Project[] = [
     slug: "tutor-de-matematica",
     name: "Tutor de matemática com IA",
     year: "2026",
-    featured: true,
+    cv: true,
     kind: { pt: "Código aberto e artigo", en: "Open source and article" },
     tagline: {
       pt: "Tutor que roda no Claude Code e um harness em Python que mede se um modelo mais barato dá conta do mesmo trabalho.",
@@ -409,7 +411,7 @@ export const projects: Project[] = [
     slug: "transcritor",
     name: "Transcritor",
     year: "2026",
-    featured: true,
+    cv: true,
     kind: { pt: "Código aberto", en: "Open source" },
     tagline: {
       pt: "Transcreve vídeo e áudio no próprio computador, sem mandar nada para a internet, e gera legendas prontas.",

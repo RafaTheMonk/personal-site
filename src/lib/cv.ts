@@ -19,7 +19,7 @@ export const cvSources = {
   links: site.links,
   profile: { location: profile.location, role: profile.role, about: profile.about },
   experience,
-  projects: projects.filter((project) => project.featured),
+  projects: projects.filter((project) => project.featured || project.cv),
   awards,
   skills: skillAreas.map(({ title, skills }) => ({ title, skills })),
   education,
