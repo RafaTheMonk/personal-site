@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 
 import { type Locale, switchLocalePath } from "./i18n";
+import { ogSize } from "./og";
 import { site } from "./site";
+
+/** Quem define openGraph na página perde a imagem do arquivo opengraph-image, então ela vai junto. */
+function shareImage(locale: Locale) {
+  return [{ url: locale === "pt" ? "/opengraph-image" : "/en/opengraph-image", ...ogSize }];
+}
 
 /** Metadados de uma página, com o link para a mesma página no outro idioma. */
 export function pageMetadata(
@@ -27,6 +33,7 @@ export function pageMetadata(
       description,
       locale: locale === "pt" ? "pt_BR" : "en_US",
       alternateLocale: locale === "pt" ? "en_US" : "pt_BR",
+      images: shareImage(locale),
     },
     twitter: { card: "summary_large_image" },
   };
