@@ -14,14 +14,20 @@ function shareImage(locale: Locale) {
 /** Metadados de uma página, com o link para a mesma página no outro idioma. */
 export function pageMetadata(
   locale: Locale,
-  { title, description, path }: { title?: string; description: string; path: string },
+  { title, fullTitle, description, path }: {
+    title?: string;
+    /** Título inteiro, sem o "| Rafael Brito" no fim. Usado na página inicial. */
+    fullTitle?: string;
+    description: string;
+    path: string;
+  },
 ): Metadata {
   const other = switchLocalePath(path);
   const pt = locale === "pt" ? path : other;
   const en = locale === "en" ? path : other;
 
   return {
-    ...(title ? { title } : {}),
+    ...(fullTitle ? { title: { absolute: fullTitle } } : title ? { title } : {}),
     description,
     alternates: {
       canonical: path,
@@ -31,7 +37,7 @@ export function pageMetadata(
       type: "website",
       url: path,
       siteName: site.name,
-      title: title ? `${title} | ${site.name}` : site.name,
+      title: fullTitle ?? (title ? `${title} | ${site.name}` : site.name),
       description,
       locale: locale === "pt" ? "pt_BR" : "en_US",
       alternateLocale: locale === "pt" ? "en_US" : "pt_BR",

@@ -15,6 +15,11 @@ export const profile = {
     pt: "Engenharia de software com IA, full stack e infraestrutura",
     en: "Software engineering with AI, full stack and infrastructure",
   } satisfies Localized,
+  /** Título da página inicial na busca do Google e na aba. Até uns 60 caracteres. */
+  headline: {
+    pt: "Rafael Brito | Engenharia de Software e IA em Salvador",
+    en: "Rafael Brito | Software Engineering and AI in Brazil",
+  } satisfies Localized,
   intro: {
     pt: "Faço estágio no Núcleo de Inteligência Artificial do TCU, onde construo software com agentes de IA. Também cuido da infraestrutura de TI da Cassi Turismo e dou aula de back-end, banco de dados e IA no SENAI Bahia.",
     en: "I'm an intern at the Artificial Intelligence Unit of TCU, Brazil's Federal Court of Accounts, where I build software with AI agents. I also run the IT infrastructure at Cassi Turismo and teach back-end development, databases and AI at SENAI Bahia.",
