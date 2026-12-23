@@ -98,6 +98,18 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
             <Block title={t.built} tone="blue">
               <Bullets items={details.built[locale]} />
             </Block>
+            {details.decisions ? (
+              <Block title={t.decisions}>
+                <dl className="grid gap-6 text-[1.02rem] leading-relaxed">
+                  {details.decisions[locale].map((item) => (
+                    <div key={item.title} className="max-w-3xl">
+                      <dt className="text-lg font-bold">{item.title}</dt>
+                      <dd className="mt-1">{item.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Block>
+            ) : null}
             {details.results ? (
               <Block title={t.results}>
                 <Bullets items={details.results[locale]} />

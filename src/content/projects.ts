@@ -19,6 +19,8 @@ export type Project = {
   details?: {
     problem: Localized;
     built: Localized<string[]>;
+    /** Por que foi feito assim: a escolha, o que ficou de fora e o motivo. */
+    decisions?: Localized<{ title: string; text: string }[]>;
     results?: Localized<string[]>;
   };
 };
@@ -65,6 +67,36 @@ export const projects: Project[] = [
           "Every write goes through validation, a transaction and an audit log the application itself cannot change or delete",
           "Meeting attendance from the phone, with a code or a QR on the big screen",
           "Task board with drag and drop by mouse, touch and keyboard, updated live for everyone looking at it",
+        ],
+      },
+      decisions: {
+        pt: [
+          {
+            title: "Histórico em tabela própria",
+            text: "A gestão da Liga troca todo ano. Se cargo e diretoria fossem só um campo no cadastro, cada mudança apagaria a anterior. Com o histórico separado dá para saber quem foi diretor de quê e quando.",
+          },
+          {
+            title: "Um módulo de referência, sem CRUD genérico",
+            text: "Cada módulo novo copia a forma do módulo de membros. São mais linhas, mas quem assume o código no ano seguinte não precisa aprender uma abstração minha antes de mexer.",
+          },
+          {
+            title: "Supabase Auth no lugar de login próprio",
+            text: "Uma versão com senha e sessão feitas em casa chegou a existir e foi desfeita. Com o serviço pronto, a Liga não guarda hash de senha nem precisa manter esse código.",
+          },
+        ],
+        en: [
+          {
+            title: "History in its own tables",
+            text: "The organization's board changes every year. If position and department were just fields on the member record, each change would erase the previous one. With separate history, you can tell who led what and when.",
+          },
+          {
+            title: "One reference module, no generic CRUD",
+            text: "Every new module copies the shape of the members module. It takes more lines, but whoever takes over next year doesn't have to learn an abstraction of mine before changing anything.",
+          },
+          {
+            title: "Supabase Auth instead of a custom login",
+            text: "A version with home-made passwords and sessions existed and was rolled back. With a managed service, the organization stores no password hashes and has no login code to maintain.",
+          },
         ],
       },
       results: {
@@ -121,6 +153,36 @@ export const projects: Project[] = [
           "The record back to 2003 converted to the new scale, with an uncertainty band where the data disagree",
           "Validation on years the method had never seen, plus a comparison with INPE data, which never goes through the method",
           "An open site with no sign-up: fire calendar, current month against normal, any area drawn on the map and the detections of any day",
+        ],
+      },
+      decisions: {
+        pt: [
+          {
+            title: "Uma taxa por mês, e não uma só",
+            text: "A diferença entre os satélites vai de 5,7 vezes em agosto a 9,6 em janeiro. Com uma taxa única o erro no teste era de 9,2%. Com doze, caiu para 7,2%.",
+          },
+          {
+            title: "O método mais simples, mesmo com outro à frente",
+            text: "De sete métodos comparados, uma mistura chegou a 6,6%. A vantagem ainda podia ser acaso, então o número principal ficou com a taxa mensal, que é mais fácil de explicar e conferir.",
+          },
+          {
+            title: "Faixa de incerteza antes de 2012",
+            text: "Os dois satélites MODIS discordam entre si nesse período e não existe VIIRS para conferir. Por isso o site mostra uma faixa, e não um número com cara de certeza.",
+          },
+        ],
+        en: [
+          {
+            title: "One rate per month instead of a single one",
+            text: "The gap between the satellites goes from 5.7 times in August to 9.6 in January. A single rate had a 9.2% error on the test. Twelve rates brought it down to 7.2%.",
+          },
+          {
+            title: "The simpler method, even with another one ahead",
+            text: "Out of seven methods compared, a blend reached 6.6%. That edge could still be chance, so the main number uses the monthly rate, which is easier to explain and check.",
+          },
+          {
+            title: "An uncertainty band before 2012",
+            text: "The two MODIS satellites disagree in that period and there is no VIIRS to check against. So the site shows a band instead of a number that looks certain.",
+          },
         ],
       },
       results: {
@@ -218,6 +280,36 @@ export const projects: Project[] = [
           "Content extraction from the case movements or from the published text of the decision, with the outcome and the precedents applied",
           "Fit to the argument by rules or by Gemini in two passes",
           "A final recommendation to keep, fix, review, replace or remove the citation",
+        ],
+      },
+      decisions: {
+        pt: [
+          {
+            title: "Do mais barato ao mais caro",
+            text: "O dígito verificador é conferido na própria aplicação, antes de qualquer consulta de existência. Um número inventado costuma cair ali.",
+          },
+          {
+            title: "Fonte fora do ar não vira \"não existe\"",
+            text: "Quando o tribunal bloqueia ou não responde, o sistema tenta outra fonte. Se ainda assim não der para confirmar, recomenda revisar à mão, e não remover a citação.",
+          },
+          {
+            title: "Regras por padrão, IA opcional",
+            text: "A adequação ao argumento funciona só com regras. O Gemini entra quando está ligado, então o serviço não depende dele para responder.",
+          },
+        ],
+        en: [
+          {
+            title: "Cheapest checks first",
+            text: "The check digit is validated inside the application, before any existence lookup. A made-up number usually fails right there.",
+          },
+          {
+            title: "An unavailable source never means \"does not exist\"",
+            text: "When a court blocks access or doesn't answer, the system tries another source. If it still can't confirm, it recommends a manual review instead of removing the citation.",
+          },
+          {
+            title: "Rules by default, AI optional",
+            text: "The fit to the argument works with rules alone. Gemini joins in when enabled, so the service doesn't depend on it to answer.",
+          },
         ],
       },
       results: {

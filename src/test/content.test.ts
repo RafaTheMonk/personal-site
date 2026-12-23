@@ -39,6 +39,7 @@ describe("projetos", () => {
       if (project.highlights) expect(project.highlights.en).toHaveLength(project.highlights.pt.length);
       if (project.details) {
         expect(project.details.built.en).toHaveLength(project.details.built.pt.length);
+        expect(project.details.decisions?.en.length).toBe(project.details.decisions?.pt.length);
         expect(project.details.results?.en.length).toBe(project.details.results?.pt.length);
       }
     }
