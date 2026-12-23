@@ -346,8 +346,10 @@ body {
 .fold-strip {
   left: 0;
   top: 0;
-  height: 400vmax;
+  width: 100px; /* o JavaScript estica com scaleX */
+  height: 290vmax;
   transform-origin: 0 0;
+  will-change: transform;
 }
 
 .fold-under {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 import type { Ui } from "@/content/ui";
 import { bookPages, hashForPage, pageIndexFromHash } from "@/lib/book";
@@ -96,8 +97,8 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
 
     const place = (el: HTMLElement | null, at: Point, angle: number, width: number, opacity = 1) => {
       if (!el) return;
-      el.style.width = `${width}px`;
-      el.style.transform = `translate(${at.x}px, ${at.y}px) rotate(${angle}deg) translateY(-50%)`;
+      // largura por escala: a faixa já pintada só estica, sem pintar de novo a cada quadro
+      el.style.transform = `translate(${at.x}px, ${at.y}px) rotate(${angle}deg) scaleX(${width / 100}) translateY(-50%)`;
       el.style.opacity = String(opacity);
     };
     // a sombra some quando a folha está quase assentada, dos dois lados
@@ -113,6 +114,12 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
     tween.current = null;
     const turning = active.current;
     active.current = null;
+    // Primeiro o React esconde a página que saiu, depois o recorte some. Na
+    // ordem contrária ela aparece inteira por um quadro, e a tela pisca.
+    flushSync(() => {
+      setTurn(null);
+      if (turning && done) setCurrent(turning.to);
+    });
     [flapRef.current, underRef.current, castRef.current].forEach((el) => el && (el.style.visibility = "hidden"));
     pageRefs.current.forEach((el) => el && (el.style.clipPath = ""));
     setTurn(null);
@@ -148,7 +155,8 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
     const x = dir === "forward" ? book.clientWidth : -book.clientWidth;
     scrollRefs.current[to]?.scrollTo({ top: 0 });
     active.current = { from, to, dir, dragging, sheet: dir === "forward" ? from : to, corner: { x, y: book.clientHeight } };
-    setTurn({ from, to, dir });
+    // na hora: a página de baixo precisa estar visível antes do primeiro quadro da dobra
+    flushSync(() => setTurn({ from, to, dir }));
   }, []);
 
   /** Leva o canto de onde está até um dos lados e assenta. */
