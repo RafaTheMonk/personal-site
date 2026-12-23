@@ -39,7 +39,7 @@ export function SkillsProof({ locale }: { locale: Locale }) {
             <p className="caption self-start text-base">{area.title[locale]}</p>
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {area.skills[locale].map((skill) => (
-                <li key={skill} className="rounded-md border-2 border-line bg-surface px-2 py-0.5 text-xs font-bold">
+                <li key={skill} className="rounded-[2px] border border-hair bg-surface-2/50 px-2 py-0.5 text-xs font-bold">
                   {skill}
                 </li>
               ))}
@@ -69,7 +69,7 @@ export function AiPractice({ locale }: { locale: Locale }) {
       <ol className="mt-5 space-y-3 leading-relaxed">
         {aiPractice.points[locale].map((point, index) => (
           <li key={point} className="grid grid-cols-[2rem_1fr] gap-2">
-            <span className="comic-title grid size-7 place-items-center rounded-full border-2 border-line bg-yellow text-sm text-on-color">
+            <span className="comic-title grid size-7 place-items-center paper rounded-full bg-yellow text-sm text-on-color">
               {index + 1}
             </span>
             <span>{point}</span>

@@ -14,8 +14,10 @@ export const duration = {
   fast: 220,
   /** bloco, balão, entrada de marca */
   base: 420,
-  /** virada de página, estouro grande */
+  /** estouro grande */
   slow: 620,
+  /** folha virando de um lado ao outro */
+  turn: 950,
 } as const;
 
 /** A mesma duração em segundos, que é como o GSAP conta. */
@@ -45,6 +47,8 @@ export const ease = {
   pop: "back.out(2.6)",
   /** sai e chega devagar, para o que viaja pela tela */
   travel: "power3.inOut",
+  /** folha virando: levanta sem pressa e assenta macio */
+  page: "sine.inOut",
 } as const;
 
 /** Intervalo entre itens de uma lista que entram em sequência. */

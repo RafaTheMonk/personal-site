@@ -10,18 +10,15 @@ export function Burst({
   className?: string;
   tone?: "red" | "yellow" | "blue";
 }) {
-  const fill = { red: "var(--red)", yellow: "var(--yellow)", blue: "var(--blue)" }[tone];
+  const fill = { red: "#b52c1b", yellow: "var(--yellow)", blue: "var(--blue)" }[tone];
   const text = tone === "yellow" ? "var(--on-color)" : "#fffaf0";
 
   return (
     <span aria-hidden="true" className={`pointer-events-none relative inline-grid place-items-center ${className}`}>
-      <svg viewBox="0 0 120 120" className="absolute inset-0 size-full drop-shadow-[3px_3px_0_var(--shadow)]">
+      <svg viewBox="0 0 120 120" className="absolute inset-0 size-full drop-shadow-[0_3px_4px_var(--shadow)]">
         <polygon
           points="60,4 71,32 100,14 88,45 117,52 90,68 108,96 76,88 70,117 56,92 34,112 36,82 5,84 26,62 3,42 33,38 20,10 47,26"
           fill={fill}
-          stroke="var(--line)"
-          strokeWidth="4"
-          strokeLinejoin="round"
         />
       </svg>
       <span className="comic-title relative -rotate-6 px-3 text-center text-[1.35em]" style={{ color: text }}>

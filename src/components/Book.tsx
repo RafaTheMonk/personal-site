@@ -4,13 +4,15 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 import type { Ui } from "@/content/ui";
 import { bookPages, hashForPage, pageIndexFromHash } from "@/lib/book";
-import { duration } from "@/lib/motion";
+import { arc, fold, type Point, reach, toClipPath } from "@/lib/fold";
+import { gsap } from "@/lib/gsap";
+import { ease, seconds } from "@/lib/motion";
 import { playPageTurn } from "@/lib/sound";
 
 type Turn = { from: number; to: number; dir: "forward" | "back" };
 
-/** As animações .turn-* do globals.css usam a mesma duração (--dur-slow). */
-const TURN_MS = duration.slow;
+/** Quanto a folha anda para cada pixel do dedo: metade da tela já vira a página. */
+const DRAG_GAIN = 1.8;
 const SOUND_KEY = "page-sound";
 
 // Preferência de som guardada no navegador, lida sem piscar na hidratação.
@@ -53,19 +55,76 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
   const scrollRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const currentRef = useRef(0);
-  const busy = useRef(false);
   const soundRef = useRef(sound);
-  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  const bookRef = useRef<HTMLDivElement | null>(null);
+  const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const flapRef = useRef<HTMLDivElement | null>(null);
+  const curlRef = useRef<HTMLDivElement | null>(null);
+  const underRef = useRef<HTMLDivElement | null>(null);
+  const castRef = useRef<HTMLDivElement | null>(null);
+  const edgeRef = useRef<HTMLDivElement | null>(null);
+  /** Folha em movimento. `corner` é onde está o canto que a pessoa puxou. */
+  const active = useRef<(Turn & { corner: Point; sheet: number; dragging: boolean }) | null>(null);
+  const tween = useRef<gsap.core.Tween | null>(null);
+  const grab = useRef<{ x: number; y: number; started: boolean; mouse: boolean } | null>(null);
 
   useEffect(() => {
     soundRef.current = sound;
   }, [sound]);
 
-  const goTo = useCallback(
-    (target: number, { push = true, animate = true, withSound = true } = {}) => {
-      const from = currentRef.current;
-      if (busy.current || target === from || target < 0 || target >= pages.length) return;
+  /** Desenha a folha com o canto no ponto dado. Mexe direto no estilo, sem passar pelo React. */
+  const draw = useCallback((corner: Point) => {
+    const book = bookRef.current;
+    const turning = active.current;
+    if (!book || !turning) return;
+    const { clientWidth: w, clientHeight: h } = book;
+    turning.corner = corner;
+    const sheet = pageRefs.current[turning.sheet];
+    const f = fold(corner, w, h);
+    const layers = [flapRef.current, underRef.current, castRef.current];
+    if (!f) {
+      layers.forEach((el) => el && (el.style.visibility = "hidden"));
+      if (sheet) sheet.style.clipPath = "";
+      return;
+    }
+    const kept = toClipPath(f.kept);
+    layers.forEach((el) => el && (el.style.visibility = "visible"));
+    if (sheet) sheet.style.clipPath = kept;
+    if (castRef.current) castRef.current.style.clipPath = kept;
+    if (flapRef.current) flapRef.current.style.clipPath = toClipPath(f.flap);
 
+    const place = (el: HTMLElement | null, at: Point, angle: number, width: number, opacity = 1) => {
+      if (!el) return;
+      el.style.width = `${width}px`;
+      el.style.transform = `translate(${at.x}px, ${at.y}px) rotate(${angle}deg) translateY(-50%)`;
+      el.style.opacity = String(opacity);
+    };
+    // a sombra some quando a folha está quase assentada, dos dois lados
+    const lift = Math.min(1, f.pull / 160) * Math.min(1, (2 * w - f.pull) / 160 + 0.15);
+    place(curlRef.current, f.middle, f.angle + 180, Math.min(f.pull / 2, 260));
+    place(underRef.current, f.middle, f.angle, Math.min(f.pull * 0.4, 190), lift);
+    place(edgeRef.current, f.edge, f.edgeAngle, 46, lift);
+  }, []);
+
+  /** Assenta a folha: ou a página nova fica, ou tudo volta como estava. */
+  const settle = useCallback((done: boolean) => {
+    tween.current?.kill();
+    tween.current = null;
+    const turning = active.current;
+    active.current = null;
+    [flapRef.current, underRef.current, castRef.current].forEach((el) => el && (el.style.visibility = "hidden"));
+    pageRefs.current.forEach((el) => el && (el.style.clipPath = ""));
+    setTurn(null);
+    if (turning && done) {
+      setCurrent(turning.to);
+      scrollRefs.current[turning.to]?.focus({ preventScroll: true });
+    }
+  }, []);
+
+  /** Troca de página para valer: endereço, aviso para leitor de tela, som e aba. */
+  const commit = useCallback(
+    (target: number, { push = true, withSound = true } = {}) => {
       if (push) {
         const url = hashForPage(target) || `${window.location.pathname}${window.location.search}`;
         window.history.pushState(null, "", url);
@@ -76,27 +135,80 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
 
       // a aba ativa aparece inteira na faixa (no celular a faixa rola de lado)
       tabRefs.current[target]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-
-      const scroller = scrollRefs.current[target];
-      scroller?.scrollTo({ top: 0 });
-
-      const settle = () => {
-        setTurn(null);
-        setCurrent(target);
-        busy.current = false;
-        scroller?.focus({ preventScroll: true });
-      };
-
-      if (!animate || prefersReducedMotion()) {
-        settle();
-        return;
-      }
-      busy.current = true;
-      setTurn({ from, to: target, dir: target > from ? "forward" : "back" });
-      window.setTimeout(settle, TURN_MS);
     },
     [labels, pages.length, t.of, t.page],
   );
+
+  /** Põe a folha em cena. Para trás, é a página de destino que volta por cima. */
+  const lift = useCallback((to: number, dragging: boolean) => {
+    const from = currentRef.current;
+    const book = bookRef.current;
+    if (!book) return;
+    const dir = to > from ? "forward" : "back";
+    const x = dir === "forward" ? book.clientWidth : -book.clientWidth;
+    scrollRefs.current[to]?.scrollTo({ top: 0 });
+    active.current = { from, to, dir, dragging, sheet: dir === "forward" ? from : to, corner: { x, y: book.clientHeight } };
+    setTurn({ from, to, dir });
+  }, []);
+
+  /** Leva o canto de onde está até um dos lados e assenta. */
+  const release = useCallback(
+    (done: boolean) => {
+      const turning = active.current;
+      const book = bookRef.current;
+      if (!turning || !book) return;
+      turning.dragging = false;
+      const { clientWidth: w, clientHeight: h } = book;
+      const toLeft = (turning.dir === "forward") === done;
+      const corner = { ...turning.corner };
+      const target = toLeft ? -w : w;
+      const share = Math.abs(target - corner.x) / (2 * w);
+      tween.current?.kill();
+      tween.current = gsap.to(corner, {
+        x: target,
+        y: h,
+        duration: Math.max(seconds.base * 0.6, seconds.turn * share),
+        ease: ease.out,
+        onUpdate: () => draw(corner),
+        onComplete: () => settle(done),
+      });
+    },
+    [draw, settle],
+  );
+
+  const goTo = useCallback(
+    (target: number, { push = true, animate = true, withSound = true } = {}) => {
+      if (target === currentRef.current || target < 0 || target >= pages.length) return;
+      // clique no meio de uma virada: a que estava andando termina na hora
+      if (active.current) settle(currentRef.current === active.current.to);
+
+      const still = !animate || prefersReducedMotion();
+      if (still) {
+        commit(target, { push, withSound });
+        scrollRefs.current[target]?.scrollTo({ top: 0 });
+        setCurrent(target);
+        scrollRefs.current[target]?.focus({ preventScroll: true });
+        return;
+      }
+      lift(target, false);
+      commit(target, { push, withSound });
+      const book = bookRef.current;
+      const forward = active.current?.dir === "forward";
+      const state = { p: forward ? 0 : 1 };
+      const step = () => book && draw(arc(state.p, book.clientWidth, book.clientHeight));
+      step();
+      tween.current = gsap.to(state, {
+        p: forward ? 1 : 0,
+        duration: seconds.turn,
+        ease: ease.page,
+        onUpdate: step,
+        onComplete: () => settle(true),
+      });
+    },
+    [commit, draw, lift, pages.length, settle],
+  );
+
+  useEffect(() => () => void tween.current?.kill(), []);
 
   // Abre na página do #hash e acompanha o voltar do navegador e os links.
   useEffect(() => {
@@ -123,25 +235,66 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
   }, [goTo]);
 
   function onPointerDown(event: React.PointerEvent) {
-    if (event.pointerType === "mouse") return;
-    swipe.current = { x: event.clientX, y: event.clientY };
+    const mouse = event.pointerType === "mouse";
+    const target = event.target as HTMLElement;
+    // com o mouse, só pelo canto da folha: no resto a pessoa seleciona texto
+    if (mouse && (event.button !== 0 || !target.closest("[data-corner]"))) return;
+    if (!mouse && (isTyping(target) || target.closest(".no-scrollbar, video"))) return;
+    if (tween.current || prefersReducedMotion()) return;
+    grab.current = { x: event.clientX, y: event.clientY, started: false, mouse };
   }
 
-  function onPointerUp(event: React.PointerEvent) {
-    const start = swipe.current;
-    swipe.current = null;
-    if (!start) return;
+  function onPointerMove(event: React.PointerEvent) {
+    const start = grab.current;
+    const book = bookRef.current;
+    if (!start || !book) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    // deslize horizontal claro, para não brigar com a rolagem da página
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-      goTo(currentRef.current + (dx < 0 ? 1 : -1));
+    const { clientWidth: w, clientHeight: h } = book;
+
+    if (!start.started) {
+      // só depois de um movimento de lado claro, para não brigar com a rolagem
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      const to = currentRef.current + (dx < 0 ? 1 : -1);
+      if (to < 0 || to >= pages.length || (start.mouse && dx > 0)) {
+        grab.current = null;
+        return;
+      }
+      start.started = true;
+      book.setPointerCapture(event.pointerId);
+      lift(to, true);
     }
+    const turning = active.current;
+    if (!turning?.dragging) return;
+    const base = turning.dir === "forward" ? w : -w;
+    const gain = start.mouse ? 1 : DRAG_GAIN;
+    const x = Math.max(-w, Math.min(w, base + dx * gain));
+    // o canto sobe um pouco no meio do caminho, como folha levantada pela ponta
+    const rise = Math.sin((Math.PI * (w - x)) / (2 * w)) * Math.min(w * 0.2, h * 0.25);
+    draw(reach({ x, y: h - rise + Math.min(0, dy) * 0.6 }, w, h));
+  }
+
+  function onPointerEnd(event: React.PointerEvent) {
+    const start = grab.current;
+    grab.current = null;
+    const turning = active.current;
+    if (!start) return;
+    if (!start.started) {
+      // clique no canto também vira a página
+      if (start.mouse && event.type === "pointerup") goTo(currentRef.current + 1);
+      return;
+    }
+    if (!turning?.dragging) return;
+    const w = bookRef.current?.clientWidth ?? 1;
+    const dx = Math.abs(event.clientX - start.x);
+    const done = event.type === "pointerup" && dx > Math.min(90, w * 0.2);
+    if (done) commit(turning.to);
+    release(done);
   }
 
   return (
     <div className="flex h-full flex-col">
-      <nav aria-label={t.tabs} className="book-tabs relative z-20 shrink-0 border-b-[3px] border-line bg-bg">
+      <nav aria-label={t.tabs} className="book-tabs relative z-20 shrink-0 paper bg-bg shadow-[0_1px_0_var(--hair),0_8px_16px_-10px_var(--shadow)]">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 sm:px-5">
           <ul className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-2.5 sm:gap-2">
             {labels.map((label, index) => {
@@ -155,10 +308,10 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
                     type="button"
                     onClick={() => goTo(index)}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-md border-[2.5px] px-3 py-1 text-xs font-bold uppercase tracking-wide transition-colors sm:text-sm ${
+                    className={`rounded-[3px] px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors sm:text-sm ${
                       active
-                        ? "border-line bg-yellow text-on-color shadow-[3px_3px_0_var(--shadow)]"
-                        : "border-transparent hover:border-line hover:bg-surface"
+                        ? "paper bg-yellow text-on-color shadow-(--sheet)"
+                        : "hover:bg-surface"
                     }`}
                   >
                     {label}
@@ -181,10 +334,12 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
       </nav>
 
       <div
+        ref={bookRef}
         className="book relative min-h-0 flex-1 overflow-hidden"
         onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => (swipe.current = null)}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
       >
         {pages.map((node, index) => {
           const isCurrent = index === current;
@@ -192,27 +347,24 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
           const isTo = turn?.to === index;
           const visible = turn ? isFrom || isTo : isCurrent;
 
-          let motion = "";
-          let layer = 0;
-          if (turn?.dir === "forward") {
-            if (isFrom) [motion, layer] = ["turn-forward", 2];
-            if (isTo) [motion, layer] = ["turn-under", 1];
-          } else if (turn?.dir === "back") {
-            if (isTo) [motion, layer] = ["turn-back", 2];
-            if (isFrom) [motion, layer] = ["turn-under", 1];
-          }
+          // a folha que dobra fica por cima da que está sendo descoberta
+          const isSheet = turn?.dir === "forward" ? isFrom : isTo;
+          const layer = turn && isSheet ? 3 : 1;
 
           const prev = index - 1;
           const next = index + 1;
 
           return (
-            // moldura que gira; o miolo dentro dela é que rola
+            // moldura que é recortada na dobra; o miolo dentro dela é que rola
             <div
+              ref={(el) => {
+                pageRefs.current[index] = el;
+              }}
               key={bookPages[index]}
               data-page={bookPages[index]}
               inert={!isCurrent}
               aria-hidden={!isCurrent}
-              className={`book-page ${motion}`}
+              className="book-page"
               style={{ zIndex: layer, visibility: visible ? "visible" : "hidden" }}
             >
               <div
@@ -252,6 +404,19 @@ export function Book({ pages, labels, t }: { pages: React.ReactNode[]; labels: s
             </div>
           );
         })}
+
+        {/* sombra da dobra na página de baixo, sombra da borda na própria folha, e o verso */}
+        <div ref={underRef} aria-hidden="true" className="fold-strip fold-under" />
+        <div ref={castRef} aria-hidden="true" className="fold-layer z-[4]">
+          <div ref={edgeRef} className="fold-strip fold-edge" />
+        </div>
+        <div ref={flapRef} aria-hidden="true" className="fold-layer fold-back z-[5]">
+          <div ref={curlRef} className="fold-strip fold-curl" />
+        </div>
+        {current < pages.length - 1 && !turn ? (
+          // sem o preventDefault o navegador começaria a selecionar texto
+          <div data-corner aria-hidden="true" className="page-corner" onMouseDown={(event) => event.preventDefault()} />
+        ) : null}
       </div>
 
       <p aria-live="polite" className="sr-only">

@@ -13,7 +13,7 @@ function bare(url: string): string {
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="comic-title mb-3 border-b-[2.5px] border-line pb-1 text-2xl text-red print:mb-2 print:text-xl">
+    <h2 className="comic-title mb-3 border-b border-line pb-1 text-2xl text-red print:mb-2 print:text-xl">
       {children}
     </h2>
   );

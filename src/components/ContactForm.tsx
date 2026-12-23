@@ -8,7 +8,7 @@ import { type ContactErrors, CONTACT_LIMITS, parseContact } from "@/lib/contact"
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const inputClass =
-  "w-full rounded-lg border-[2.5px] border-line bg-surface px-3.5 py-2.5 text-[0.95rem] outline-none transition-shadow focus:shadow-[4px_4px_0_var(--blue)] aria-[invalid=true]:border-red";
+  "w-full rounded-[3px] border border-line bg-surface px-3.5 py-2.5 text-[0.95rem] outline-none transition-shadow focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--blue)_35%,transparent)] aria-[invalid=true]:border-red";
 
 export function ContactForm({ t }: { t: Ui["contact"] }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -88,7 +88,7 @@ export function ContactForm({ t }: { t: Ui["contact"] }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="comic-btn bg-red px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#fffaf0] disabled:opacity-60"
+          className="comic-btn bg-[#b52c1b] px-6 py-3 text-sm font-bold uppercase tracking-wide text-[#fffaf0] disabled:opacity-60"
         >
           {status === "sending" ? t.sending : t.send}
         </button>

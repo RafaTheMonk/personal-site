@@ -30,7 +30,7 @@ export function SiteShell({
   ];
 
   return (
-    <div lang={htmlLang[locale]} className={`halftone flex flex-col ${book ? "book-shell h-dvh overflow-hidden" : "min-h-dvh"}`}>
+    <div lang={htmlLang[locale]} className={`paper bg-bg flex flex-col ${book ? "book-shell h-dvh overflow-hidden" : "min-h-dvh"}`}>
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
@@ -38,7 +38,7 @@ export function SiteShell({
         {t.skip}
       </a>
 
-      <header className="no-print sticky top-0 z-40 border-b-[3px] border-line bg-bg/90 backdrop-blur-sm">
+      <header className="no-print sticky top-0 z-40 paper bg-bg shadow-[0_1px_0_var(--hair),0_6px_14px_-8px_var(--shadow)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
           <Link href={home} className="flex items-center gap-2">
             {/* data-brand-emblem: é aqui que o emblema da tela de entrada pousa */}
@@ -79,7 +79,7 @@ export function SiteShell({
 export function Footer({ locale }: { locale: Locale }) {
   const t = getUi(locale);
   return (
-      <footer className="no-print border-t-[3px] border-line bg-bg">
+      <footer className="no-print border-t border-hair">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-muted">

@@ -6,23 +6,32 @@
 @custom-variant short (@media (min-width: 48rem) and (max-height: 760px));
 
 /*
- * Estilo HQ autoral: papel, tinta, contorno grosso, sombra dura e retícula.
- * O tema escuro é a "edição noir": troca só estas variáveis.
+ * HQ impressa em papel de verdade: fibra e relevo na textura, tinta chapada
+ * por cima, folhas soltas com sombra de luz natural no lugar do contorno.
+ * O tema escuro é a "edição noir", em papel preto: troca só estas variáveis.
  */
 :root {
-  --bg: #f8efd9; /* papel */
-  --surface: #fffaf0; /* miolo do quadro */
-  --surface-2: #f1e6c9;
-  --fg: #141414; /* tinta */
-  --muted: #4a463e;
-  --line: #141414; /* contorno dos quadros */
-  --shadow: #141414; /* sombra dura */
-  --dot: rgb(20 20 20 / 0.13); /* retícula */
-  --yellow: #ffd23f;
-  --red: #c9321f; /* 5,1:1 no creme e 4,6:1 no papel, passa no WCAG AA */
-  --blue: #2d68e0;
-  --accent: #2d68e0;
-  --accent-soft: #ffd23f;
+  --bg: #ece4d3; /* página do livro */
+  --surface: #faf6ec; /* folha solta por cima */
+  --surface-2: #e4dac5;
+  --fg: #1f1b16; /* tinta preta, que no papel nunca é preto puro */
+  --muted: #544d42;
+  --line: #6f6557; /* campo de formulário e fio de tinta */
+  --hair: rgb(60 44 22 / 0.2); /* divisória leve */
+  --shadow: rgb(58 40 16 / 0.34);
+  --paper: url("/textures/papel.webp");
+  --sheet:
+    0 0 0 0.5px rgb(70 50 20 / 0.14), 0 1px 1px rgb(58 40 16 / 0.16), 0 4px 8px -2px rgb(58 40 16 / 0.18),
+    0 16px 28px -12px rgb(58 40 16 / 0.32);
+  --sheet-up:
+    0 0 0 0.5px rgb(70 50 20 / 0.14), 0 2px 3px rgb(58 40 16 / 0.14), 0 12px 18px -4px rgb(58 40 16 / 0.2),
+    0 32px 44px -16px rgb(58 40 16 / 0.38);
+  --shine: 0.34; /* brilho no rolo da folha */
+  --yellow: #f3c63f;
+  --red: #b52c1b; /* tinta vermelha, passa no WCAG AA nos dois papéis */
+  --blue: #2a5bb8;
+  --accent: #2a5bb8;
+  --accent-soft: #f3c63f;
   --live: #1d9a55;
   --on-color: #141414;
   color-scheme: light;
@@ -31,7 +40,8 @@
   --dur-press: 120ms; /* botão afundando, hover */
   --dur-fast: 220ms; /* elemento pequeno */
   --dur-base: 420ms; /* bloco, balão, marca */
-  --dur-slow: 620ms; /* virada de página, estouro grande */
+  --dur-slow: 620ms; /* estouro grande */
+  --dur-turn: 950ms; /* folha virando de um lado ao outro */
   --ease-out: cubic-bezier(0.2, 0, 0, 1); /* chega e para */
   --ease-in: cubic-bezier(0.3, 0, 1, 1); /* sai de cena */
   --ease-pow: cubic-bezier(0.2, 1.2, 0.4, 1); /* impacto, passada pequena */
@@ -40,19 +50,26 @@
 }
 
 [data-theme="dark"] {
-  --bg: #121318;
-  --surface: #1b1d24;
-  --surface-2: #23262f;
-  --fg: #f4ecd8;
-  --muted: #b8b1a1;
-  --line: #f4ecd8;
-  --shadow: #000000;
-  --dot: rgb(244 236 216 / 0.07);
-  --yellow: #ffcf33;
-  --red: #ff5a43;
-  --blue: #6b97ff;
-  --accent: #ffcf33;
-  --accent-soft: #ffcf33;
+  --bg: #1d1b19;
+  --surface: #2a2724;
+  --surface-2: #35312d;
+  --fg: #efe6d3;
+  --muted: #bdb3a1;
+  --line: #948a7a;
+  --hair: rgb(239 230 211 / 0.16);
+  --shadow: rgb(0 0 0 / 0.6);
+  --sheet:
+    0 0 0 0.5px rgb(255 240 210 / 0.1), 0 1px 1px rgb(0 0 0 / 0.4), 0 4px 8px -2px rgb(0 0 0 / 0.45),
+    0 16px 28px -12px rgb(0 0 0 / 0.7);
+  --sheet-up:
+    0 0 0 0.5px rgb(255 240 210 / 0.12), 0 2px 3px rgb(0 0 0 / 0.4), 0 12px 18px -4px rgb(0 0 0 / 0.5),
+    0 32px 44px -16px rgb(0 0 0 / 0.8);
+  --shine: 0.09;
+  --yellow: #ecbf3f;
+  --red: #f2715a;
+  --blue: #7fa2ee;
+  --accent: #ecbf3f;
+  --accent-soft: #ecbf3f;
   --live: #4bd38a;
   --on-color: #141414;
   color-scheme: dark;
@@ -63,6 +80,7 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
+  --color-hair: var(--hair);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -77,38 +95,54 @@
   --font-comic: var(--font-bangers), "Impact", "Arial Black", sans-serif;
 }
 
-/* Quadro de HQ: contorno grosso e sombra dura deslocada. */
+/*
+ * Papel: a textura é cinza médio, então "hard-light" só clareia e escurece a
+ * cor de baixo. Serve para qualquer cor de fundo, clara ou escura.
+ */
+@utility paper {
+  background-image: var(--paper);
+  background-size: 360px;
+  background-blend-mode: hard-light;
+}
+
+/* Folha solta em cima da página. */
 @utility panel {
-  background-color: var(--surface);
-  border: 3px solid var(--line);
-  border-radius: 6px;
-  box-shadow: 6px 6px 0 var(--shadow);
+  background: var(--paper) 0 0 / 360px var(--surface);
+  background-blend-mode: hard-light;
+  border-radius: 3px;
+  box-shadow: var(--sheet);
 }
 
 @utility panel-sm {
-  background-color: var(--surface);
-  border: 2.5px solid var(--line);
-  border-radius: 5px;
-  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--paper) 120px 60px / 360px var(--surface);
+  background-blend-mode: hard-light;
+  border-radius: 2px;
+  box-shadow: var(--sheet);
 }
 
-/* Retícula de pontinhos, como na impressão de gibi. */
+/* Área impressa: a mesma textura por baixo da tinta. */
 @utility halftone {
-  background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px);
-  background-size: 11px 11px;
+  background-image: var(--paper);
+  background-size: 360px;
+  background-blend-mode: hard-light;
 }
 
-/* Caixa de legenda amarela do narrador. */
+/* Tira de papel colorido rasgada nas pontas, colada na folha. */
 @utility caption {
   display: inline-block;
   background-color: var(--yellow);
+  background-image: var(--paper);
+  background-size: 360px;
+  background-blend-mode: hard-light;
   color: var(--on-color);
-  border: 2.5px solid var(--line);
-  box-shadow: 3px 3px 0 var(--shadow);
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.95rem;
   font-family: var(--font-comic);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  clip-path: polygon(
+    5px 0, 100% 0, calc(100% - 4px) 14%, calc(100% - 1px) 30%, calc(100% - 6px) 46%, calc(100% - 2px) 63%,
+    calc(100% - 5px) 80%, calc(100% - 1px) 100%, 3px 100%, 6px 84%, 1px 68%, 5px 50%, 0 33%, 4px 16%
+  );
 }
 
 /* Título no estilo de letreiro de capa. */
@@ -119,52 +153,60 @@
   line-height: 0.95;
 }
 
-/* Botão de gibi: afunda quando aperta. */
+/* Letreiro impresso: a segunda cor sai um pouco fora do registro, como em gráfica. */
+@utility ink {
+  text-shadow: 0.035em 0.03em 0 rgb(181 44 27 / 0.78);
+}
+
+/* Etiqueta de papel: levanta com o mouse e assenta no aperto. */
 @utility comic-btn {
-  border: 2.5px solid var(--line);
-  border-radius: 999px;
-  box-shadow: 4px 4px 0 var(--shadow);
+  background-image: var(--paper);
+  background-size: 360px;
+  background-blend-mode: hard-light;
+  border-radius: 4px;
+  box-shadow: var(--sheet);
   transition:
-    transform var(--dur-press) var(--ease-out),
-    box-shadow var(--dur-press) var(--ease-out);
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
   &:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--shadow);
+    transform: translateY(-2px);
+    box-shadow: var(--sheet-up);
   }
   &:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 var(--shadow);
+    transform: translateY(1px);
+    box-shadow: 0 0 0 0.5px var(--hair), 0 1px 1px var(--shadow);
+    transition-duration: var(--dur-press);
   }
 }
 
-/* Balão de fala com rabinho embaixo, à esquerda. */
+/* Balão recortado em papel, com o rabinho embaixo. */
 @utility balloon {
   position: relative;
-  background-color: var(--surface);
+  background: var(--paper) 40px 90px / 360px var(--surface);
+  background-blend-mode: hard-light;
   color: var(--fg);
-  border: 3px solid var(--line);
-  border-radius: 26px;
-  box-shadow: 5px 5px 0 var(--shadow);
-  &::before,
+  border-radius: 22px;
+  filter: drop-shadow(0 1px 1px rgb(58 40 16 / 0.3)) drop-shadow(0 7px 9px rgb(58 40 16 / 0.26));
   &::after {
     content: "";
     position: absolute;
-    left: 2.5rem;
-    width: 0;
-    height: 0;
-    border-style: solid;
+    left: 2.4rem;
+    bottom: -17px;
+    width: 26px;
+    height: 18px;
+    background: var(--surface);
+    clip-path: path("M0 0 H26 C17 4 8 10 3 18 C4 11 3 5 0 0 Z");
   }
-  &::before {
-    bottom: -22px;
-    border-width: 22px 0 0 22px;
-    border-color: var(--line) transparent transparent transparent;
-  }
-  &::after {
-    bottom: -15px;
-    left: calc(2.5rem + 3.5px);
-    border-width: 15px 0 0 15px;
-    border-color: var(--surface) transparent transparent transparent;
-  }
+}
+
+/* Fita adesiva: quase transparente, com as pontas serrilhadas. */
+@utility tape {
+  background: linear-gradient(90deg, rgb(255 250 225 / 0.62), rgb(255 246 210 / 0.42) 45%, rgb(255 250 225 / 0.6));
+  box-shadow: 0 1px 2px rgb(58 40 16 / 0.22);
+  clip-path: polygon(
+    0 0, 3% 12%, 0 25%, 3% 37%, 0 50%, 3% 62%, 0 75%, 3% 87%, 0 100%,
+    100% 100%, 97% 87%, 100% 75%, 97% 62%, 100% 50%, 97% 37%, 100% 25%, 97% 12%, 100% 0
+  );
 }
 
 html {
@@ -223,7 +265,9 @@ body {
     --line: #141414;
     --red: #c9321f;
     --blue: #2d68e0;
-    --dot: transparent;
+    --hair: #b9b2a6;
+    --paper: none;
+    --sheet: none;
     color-scheme: light;
   }
 
@@ -246,6 +290,7 @@ body {
   }
 
   .cv-sheet {
+    background: none !important;
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
@@ -261,35 +306,114 @@ body {
   }
 }
 
-/* ---------- Livro da home: uma página por vez, folha virando ---------- */
+/* ---------- Livro da home: uma página por vez, folha dobrando ---------- */
 
-.book {
-  perspective: 1800px;
-  perspective-origin: 30% 50%;
-}
-
-/* Moldura da página: é ela que gira. Não rola, para a sombra cobrir a tela toda. */
+/* Moldura da página. Não rola: é ela que o clip-path recorta na linha da dobra. */
 .book-page {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.6px);
-  background-size: 11px 11px;
-  /* lombada: sombra na borda esquerda, como página de livro aberto */
-  box-shadow: inset 14px 0 18px -16px rgb(0 0 0 / 0.45);
-  transform-origin: left center;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  /* luz da página: afunda na lombada e clareia no lombo da folha */
+  background:
+    linear-gradient(90deg, rgb(40 26 8 / 0.3), rgb(40 26 8 / 0.1) 1.6%, rgb(255 255 255 / calc(var(--shine) / 3)) 6%, transparent 16%),
+    var(--paper) 0 0 / 360px var(--bg);
+  background-blend-mode: normal, hard-light;
 }
 
-/* Sombra da folha. Só a opacidade anima, que a placa de vídeo faz de graça. */
-.book-page::after {
+/* Miolo do livro: as folhas que ainda faltam, na borda direita. */
+.book::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 auto;
+  width: 5px;
+  z-index: 2;
   pointer-events: none;
-  opacity: 0;
+  background: repeating-linear-gradient(90deg, rgb(58 40 16 / 0.22) 0 0.5px, transparent 0.5px 1.7px);
+}
+
+.fold-layer,
+.fold-strip {
+  position: absolute;
+  pointer-events: none;
+}
+
+.fold-layer {
+  inset: 0;
+  visibility: hidden;
+}
+
+/* Faixa encostada na dobra: o JavaScript dá posição, ângulo e largura. */
+.fold-strip {
+  left: 0;
+  top: 0;
+  height: 400vmax;
+  transform-origin: 0 0;
+}
+
+.fold-under {
+  z-index: 2;
+  visibility: hidden;
+  background: linear-gradient(90deg, rgb(30 18 4 / 0.5), rgb(30 18 4 / 0.2) 35%, transparent);
+}
+
+.fold-edge {
+  background: linear-gradient(90deg, rgb(30 18 4 / 0.3), rgb(30 18 4 / 0.1) 40%, transparent);
+}
+
+/* Verso da folha: papel sem impressão. */
+.fold-back {
+  background: var(--paper) 200px 0 / 360px var(--surface-2);
+  background-blend-mode: hard-light;
+}
+
+/* Volume do rolo de papel: escuro na dobra, brilho logo depois, some no plano. */
+.fold-curl {
+  background: linear-gradient(
+    90deg,
+    rgb(40 26 8 / 0.34),
+    rgb(40 26 8 / 0.1) 14%,
+    rgb(255 255 255 / var(--shine)) 38%,
+    rgb(255 255 255 / calc(var(--shine) / 4)) 62%,
+    rgb(40 26 8 / 0.08) 84%,
+    transparent
+  );
+}
+
+/* Canto da folha levantado, convite para puxar com o mouse. */
+.page-corner {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page-corner {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    cursor: grab;
+    background: linear-gradient(
+      135deg,
+      rgb(40 26 8 / 0.2),
+      var(--surface-2) 12%,
+      var(--surface) 30%,
+      var(--surface-2) 49%,
+      rgb(30 18 4 / 0.42) 50%,
+      rgb(30 18 4 / 0.16)
+    );
+    transition:
+      width var(--dur-fast) var(--ease-out),
+      height var(--dur-fast) var(--ease-out);
+  }
+  .page-corner:hover {
+    width: 58px;
+    height: 58px;
+  }
+  .page-corner:active {
+    cursor: grabbing;
+  }
 }
 
 /* Miolo da página: é ele que rola quando o conteúdo é comprido. */
@@ -297,85 +421,17 @@ body {
   height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* o dedo de lado é da folha, o de cima para baixo é da rolagem */
+  touch-action: pan-y pinch-zoom;
 }
 
 .book-scroll:focus {
   outline: none;
 }
 
-.turn-forward,
-.turn-back {
-  will-change: transform;
-}
-
-/*
- * A folha só gira até ~100°: passou dos 90° ela já saiu da tela pela lombada,
- * então girar até 180° era metade do tempo sem nada para ver.
- */
-.turn-forward {
-  animation: page-turn-forward var(--dur-slow) cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
-}
-
-.turn-back {
-  animation: page-turn-back var(--dur-slow) cubic-bezier(0.3, 0, 0.2, 1) forwards;
-}
-
-.turn-forward::after,
-.turn-back::after {
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.45));
-}
-
-.turn-forward::after {
-  animation: shade-in var(--dur-slow) var(--ease-in) forwards;
-}
-
-.turn-back::after {
-  animation: shade-out var(--dur-slow) var(--ease-out) forwards;
-}
-
-.turn-under::after {
-  background: rgb(0 0 0 / 0.3);
-  animation: shade-out var(--dur-slow) var(--ease-out) forwards;
-}
-
-@keyframes page-turn-forward {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-100deg);
-  }
-}
-
-@keyframes page-turn-back {
-  from {
-    transform: rotateY(-100deg);
-  }
-  to {
-    transform: rotateY(0deg);
-  }
-}
-
-@keyframes shade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes shade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 /* Faixa de abas rola de lado no celular, sem barra de rolagem aparente. */
 .no-scrollbar {
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
 .no-scrollbar::-webkit-scrollbar {

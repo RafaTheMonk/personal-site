@@ -30,7 +30,7 @@ function Block({ title, children, tone = "yellow" }: { title: string; children: 
   return (
     <section className="panel relative p-6 pt-9 md:p-8 md:pt-10">
       <h2
-        className={`caption absolute -top-4 left-5 -rotate-2 text-lg ${tone === "blue" ? "bg-blue! text-[#fffaf0]!" : ""}`}
+        className={`caption absolute -top-4 left-5 -rotate-2 text-lg ${tone === "blue" ? "bg-blue! text-[#faf6ec]!" : ""}`}
       >
         {title}
       </h2>
@@ -43,7 +43,7 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3 text-[1.02rem] leading-relaxed">
       {items.map((item) => (
-        <li key={item} className="relative pl-6 before:absolute before:left-0 before:top-[0.5em] before:size-2.5 before:rotate-45 before:border-2 before:border-line before:bg-red">
+        <li key={item} className="relative pl-6 before:absolute before:left-0 before:top-[0.5em] before:size-2.5 before:rotate-45 before:bg-red">
           {item}
         </li>
       ))}
@@ -63,11 +63,11 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
       </Link>
 
       <header className="panel mt-8 overflow-hidden">
-        <div className="halftone bg-yellow px-6 py-8 text-[#141414] md:px-10 md:py-10">
+        <div className="halftone bg-yellow px-6 py-8 text-[#1f1b16] md:px-10 md:py-10">
           <p className="font-mono text-xs font-bold uppercase tracking-wider">
             {project.kind[locale]} · {project.year}
           </p>
-          <h1 className="comic-title mt-3 text-6xl [text-shadow:3px_3px_0_#fffaf0,6px_6px_0_#141414] md:text-8xl">
+          <h1 className="comic-title mt-3 text-6xl ink md:text-8xl">
             {project.name}
           </h1>
           <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed">{project.tagline[locale]}</p>
@@ -76,7 +76,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           </div>
         </div>
         {project.video ? (
-          <figure className="border-t-[3px] border-line">
+          <figure className="border-t border-hair">
             {/* sem som e sem tocar sozinho: quem quiser ver aperta o play */}
             <video
               src={project.video.src}
@@ -88,12 +88,12 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
               aria-label={project.video.caption[locale]}
               className="block aspect-video w-full bg-black object-cover object-top"
             />
-            <figcaption className="border-t-[3px] border-line px-6 py-3 text-sm font-semibold md:px-10">
+            <figcaption className="border-t border-hair px-6 py-3 text-sm font-semibold md:px-10">
               {project.video.caption[locale]}
             </figcaption>
           </figure>
         ) : project.image ? (
-          <div className="relative aspect-[16/9] border-t-[3px] border-line">
+          <div className="relative aspect-[16/9] border-t border-hair">
             <Image
               src={project.image.src}
               alt={project.image.alt[locale]}

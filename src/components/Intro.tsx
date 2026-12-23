@@ -174,14 +174,14 @@ export function Intro({ tagline }: { tagline: string }) {
   return (
     <div ref={ref} id="intro" aria-hidden="true" className="fixed inset-0 z-[60] place-items-center overflow-hidden">
       {/* fundo, linhas e letreiro em camadas separadas: somem sem levar o emblema junto */}
-      <div data-intro-backdrop className="halftone absolute inset-0 bg-[#ffd23f]" />
+      <div data-intro-backdrop className="halftone absolute inset-0 bg-[#f3c63f]" />
       <div data-intro-fade className="absolute inset-0 overflow-hidden">
         <SpeedLines className="intro-lines absolute left-1/2 top-1/2 size-[160vmax] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#141414]" />
       </div>
       <div className="relative flex flex-col items-center gap-6 px-6">
         <BritosLogo animated className="text-[2.6rem] sm:text-[4.2rem] md:text-[5.6rem]" />
         <div data-intro-fade>
-          <p className="intro-tagline rounded-full border-[3px] border-[#141414] bg-[#fffaf0] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#141414] shadow-[4px_4px_0_#141414] sm:text-sm">
+          <p className="intro-tagline rounded-full bg-[#faf6ec] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#141414] shadow-(--sheet) sm:text-sm">
             {tagline}
           </p>
         </div>

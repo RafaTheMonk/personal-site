@@ -59,8 +59,8 @@ export function ProjectCard({ project, locale, number }: { project: Project; loc
   const href = project.details ? projectPath(locale, project.slug) : undefined;
 
   return (
-    <article className="panel group relative flex flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-1 hover:shadow-[9px_9px_0_var(--shadow)]">
-      <div className="relative aspect-[16/10] overflow-hidden border-b-[3px] border-line">
+    <article className="panel group relative flex flex-col overflow-hidden transition-[transform,box-shadow] duration-(--dur-base) ease-(--ease-out) hover:-translate-y-1.5 hover:shadow-(--sheet-up)">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-hair">
         {project.image ? (
           <Image
             src={project.image.src}
@@ -73,7 +73,7 @@ export function ProjectCard({ project, locale, number }: { project: Project; loc
           <Placeholder project={project} />
         )}
         {number ? (
-          <span className="comic-title absolute left-3 top-3 grid size-12 place-items-center rounded-full border-[3px] border-line bg-red text-2xl text-[#fffaf0] shadow-[3px_3px_0_var(--shadow)]">
+          <span className="comic-title absolute left-3 top-3 grid size-12 place-items-center paper rounded-full bg-[#b52c1b] text-2xl text-[#faf6ec] shadow-(--sheet)">
             #{number}
           </span>
         ) : null}
@@ -97,8 +97,8 @@ export function ProjectCard({ project, locale, number }: { project: Project; loc
             {project.highlights[locale].map((item, index) => (
               <li
                 key={item}
-                className={`rounded-md border-2 border-line px-2.5 py-0.5 text-xs font-bold text-[#141414] ${
-                  ["bg-yellow", "bg-[#bfe3ff]", "bg-[#ffc7bd]"][index % 3]
+                className={`paper rounded-[2px] px-2.5 py-0.5 text-xs font-bold text-[#1f1b16] ${
+                  ["bg-yellow", "bg-[#bcd3e6]", "bg-[#edbfb2]"][index % 3]
                 }`}
               >
                 {item}
